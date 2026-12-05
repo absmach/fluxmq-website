@@ -1,12 +1,11 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
 
-// Theme switcher (persisted in localStorage, defaults to OS preference)
+// Theme switcher (light by default, persisted in localStorage)
 (() => {
   const STORAGE_KEY = "fluxmq-theme";
   const root = document.documentElement;
   const toggleBtn = document.querySelector("#theme-toggle");
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
 
   const applyTheme = (theme, persist = false) => {
     const isDark = theme === "dark";
@@ -41,7 +40,7 @@ const navigation = document.querySelector("#navigation");
   try {
     saved = localStorage.getItem(STORAGE_KEY);
   } catch {}
-  applyTheme(saved || (media.matches ? "dark" : "light"), false);
+  applyTheme(saved === "dark" ? "dark" : "light", false);
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
@@ -49,13 +48,6 @@ const navigation = document.querySelector("#navigation");
       applyTheme(next, true);
     });
   }
-
-  media.addEventListener?.("change", (event) => {
-    try {
-      if (localStorage.getItem(STORAGE_KEY)) return;
-    } catch {}
-    applyTheme(event.matches ? "dark" : "light", false);
-  });
 })();
 if (menuButton && navigation) {
   function closeMenu() {

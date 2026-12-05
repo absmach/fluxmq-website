@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="FluxMQ" src="dist/assets/fluxmq-symbol.svg" width="52" />
+  <img alt="FluxMQ" src="dist/assets/fluxmq-readme-banner.svg" width="520" />
 </p>
 
 <h1 align="center">FluxMQ Website &amp; Documentation</h1>
@@ -30,7 +30,7 @@ A zero-dependency static site built with semantic HTML, CSS, and vanilla JavaScr
   - 49 documentation pages compiled from Markdown/MDX sources and the FluxMQ OpenAPI specification (`docs-src/`).
   - Left navigation sidebar, right-hand scroll-spy table of contents, instant client-side search (`/` shortcut), copy buttons on every code block, and themed Mermaid diagrams.
 - **Light & Dark Theme**:
-  - Automatically follows OS `prefers-color-scheme` with a zero-flash pre-paint script, header toggle (`localStorage` persisted), dark brand wordmark, and live Mermaid diagram re-theming.
+  - Clean light mode by default with a one-click header toggle (`localStorage` persisted), zero-flash pre-paint script, dark brand wordmark, and live Mermaid diagram re-theming.
 
 ---
 

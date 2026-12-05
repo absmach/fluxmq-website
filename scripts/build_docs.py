@@ -458,7 +458,7 @@ def render_page_html(
     <link rel="preload" href="{site_root}assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="{site_root}assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{site_root}styles.css" />
-    <script>(function(){{try{{var t=localStorage.getItem("fluxmq-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="dark")document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
+    <script>(function(){{try{{if(localStorage.getItem("fluxmq-theme")==="dark")document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
     <script src="{site_root}app.js" defer></script>
     <script src="{site_root}docs-ui.js" defer></script>
     {mermaid_script}
