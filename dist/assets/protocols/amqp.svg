@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="AMQP logo">
+  <polygon fill="#111111" points="0,0 0,28 28,28"/>
+  <polygon fill="#c7cbd4" points="0,0 28,0 28,28"/>
+  <polygon fill="#0d2f87" points="0,36 36,36 64,64 0,64"/>
+  <polygon fill="#97aad9" points="36,0 64,0 64,64 36,36"/>
+  <polygon fill="#111111" points="0,72 72,72 100,100 0,100"/>
+  <polygon fill="#c7cbd4" points="72,0 100,0 100,100 72,72"/>
+</svg>

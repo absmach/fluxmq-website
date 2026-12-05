@@ -1,0 +1,480 @@
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#navigation");
+
+// Theme switcher (persisted in localStorage, defaults to OS preference)
+(() => {
+  const STORAGE_KEY = "fluxmq-theme";
+  const root = document.documentElement;
+  const toggleBtn = document.querySelector("#theme-toggle");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const applyTheme = (theme, persist = false) => {
+    const isDark = theme === "dark";
+    if (isDark) root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#090e1a" : "#385fd0");
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-pressed", String(isDark));
+      toggleBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light theme" : "Switch to dark theme",
+      );
+      toggleBtn.setAttribute(
+        "title",
+        isDark ? "Switch to light theme" : "Switch to dark theme",
+      );
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch {}
+    }
+    window.dispatchEvent(
+      new CustomEvent("fluxmq:themechange", { detail: { theme } }),
+    );
+  };
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem(STORAGE_KEY);
+  } catch {}
+  applyTheme(saved || (media.matches ? "dark" : "light"), false);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+  }
+
+  media.addEventListener?.("change", (event) => {
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch {}
+    applyTheme(event.matches ? "dark" : "light", false);
+  });
+})();
+if (menuButton && navigation) {
+  function closeMenu() {
+    navigation.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation");
+  }
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    navigation.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation",
+    );
+  });
+  navigation
+    .querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      menuButton.getAttribute("aria-expanded") === "true"
+    ) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".header")) closeMenu();
+  });
+}
+
+const motionButton = document.querySelector("#motion-toggle");
+const flowVisual = document.querySelector(".flow-visual");
+if (motionButton && flowVisual) {
+  motionButton.addEventListener("click", () => {
+    const paused = flowVisual.classList.toggle("motion-paused");
+    motionButton.setAttribute("aria-pressed", String(paused));
+    motionButton.setAttribute(
+      "aria-label",
+      paused ? "Play animation" : "Pause animation",
+    );
+    motionButton
+      .querySelector("path")
+      .setAttribute("d", paused ? "M7 5l7 5-7 5Z" : "M7 5v10M13 5v10");
+  });
+}
+
+const modes = {
+  durable: {
+    label: "PERSIST. PROCESS. ACKNOWLEDGE.",
+    title: "Put your work\nin reliable hands.",
+    description:
+      "Persist messages to a durable log. Distribute work across consumer groups, acknowledge completed jobs, and retry when processing fails.",
+    features: [
+      "Persistent storage with ack / nack / reject",
+      "Consumer groups and pending-entry tracking",
+      "Redelivery with backoff and retry limits",
+    ],
+    link: "Explore durable queues",
+    path: "messaging/durable-queues/",
+    topic: "$queue/orders",
+    consumers: ["worker-a", "worker-b"],
+    event: "Message processed. Acknowledgment received.",
+    note: "Unacknowledged work remains tracked for redelivery.",
+  },
+  stream: {
+    label: "APPEND. READ. REPLAY.",
+    title: "Keep the story.\nRead it again.",
+    description:
+      "Write events to an immutable, append-only log. Give each consumer group its own cursor, and replay history by seeking to an offset or timestamp.",
+    features: [
+      "Independent cursors for consumer groups",
+      "Replay by offset or timestamp",
+      "Retention by time, size, or message count",
+    ],
+    link: "Explore event streams",
+    path: "concepts/queues/#stream-queue",
+    topic: "$queue/events",
+    consumers: ["analytics", "audit-log"],
+    event: "Offset committed. Event retained for replay.",
+    note: "Acknowledgment checkpoints a cursor; it does not delete the event.",
+  },
+  ephemeral: {
+    label: "CONNECT. DELIVER. MOVE ON.",
+    title: "Live in\nthe moment.",
+    description:
+      "Deliver transient messages through an in-memory queue. A lightweight, best-effort option for data that does not need persistence or replay.",
+    features: [
+      "In-memory, best-effort delivery",
+      "No disk persistence or historical replay",
+      "Useful for transient data and development",
+    ],
+    link: "Explore ephemeral queues",
+    path: "concepts/queues/#ephemeral-queue",
+    topic: "$queue/live",
+    consumers: ["dashboard", "live-view"],
+    event: "Message delivered. No acknowledgment needed.",
+    note: "Messages are not persisted and are lost on broker restart.",
+  },
+};
+function bindTabs(selector, onSelect) {
+  const tabs = [...document.querySelectorAll(selector)];
+  const select = (tab) => {
+    tabs.forEach((item) => {
+      item.setAttribute("aria-selected", String(item === tab));
+      item.tabIndex = item === tab ? 0 : -1;
+    });
+    onSelect(tab);
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft")
+        next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
+    });
+  });
+}
+let activeMode = "durable";
+let demoPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let demoInView = true;
+let demoStep = 0;
+let demoTimer;
+let ephemeralClearTimer;
+
+const deliveryDemo = document.querySelector(".delivery-demo");
+const messageTrack = document.querySelector("#message-track");
+const consumerCardA = document.querySelector("#consumer-card-a");
+const consumerCardB = document.querySelector("#consumer-card-b");
+const demoEventBar = document.querySelector("#demo-event-bar");
+const demoEventText = document.querySelector("#demo-event");
+const demoToggle = document.querySelector("#demo-motion-toggle");
+
+function triggerPulse(classes) {
+  if (!deliveryDemo || demoPaused) return;
+  deliveryDemo.classList.remove("pulse-a", "pulse-b");
+  void deliveryDemo.offsetWidth;
+  classes.forEach((cls) => deliveryDemo.classList.add(cls));
+}
+
+function flashEvent(text) {
+  if (demoEventText) demoEventText.textContent = text;
+  if (!demoEventBar || demoPaused) return;
+  demoEventBar.classList.add("is-flash");
+  setTimeout(() => demoEventBar.classList.remove("is-flash"), 450);
+}
+
+function renderDemoFrame(animate) {
+  if (!deliveryDemo || !messageTrack) return;
+  const slots = [...messageTrack.querySelectorAll(".message")];
+  clearTimeout(ephemeralClearTimer);
+  deliveryDemo.dataset.mode = activeMode;
+  consumerCardA?.classList.remove("is-active", "is-active-b");
+  consumerCardB?.classList.remove("is-active", "is-active-b");
+
+  if (activeMode === "durable") {
+    const idx = demoStep % slots.length;
+    const toA = idx % 2 === 0;
+    slots.forEach((slot, i) => {
+      slot.className = "message";
+      if (i < idx) {
+        slot.classList.add("is-acked");
+        slot.textContent = "✓";
+      } else if (i === idx) {
+        slot.classList.add("accent");
+        slot.textContent = "{ }";
+      } else if (i === slots.length - 1 && idx < slots.length - 2) {
+        slot.classList.add("faded");
+        slot.textContent = "{ }";
+      } else {
+        slot.textContent = "{ }";
+      }
+    });
+    (toA ? consumerCardA : consumerCardB)?.classList.add("is-active");
+    if (animate) {
+      triggerPulse([toA ? "pulse-a" : "pulse-b"]);
+      flashEvent(
+        `Delivered to ${toA ? "worker-a" : "worker-b"} · ACK received.`,
+      );
+    } else {
+      if (demoEventText) demoEventText.textContent = modes.durable.event;
+    }
+  } else if (activeMode === "stream") {
+    const cursorA = (demoStep + 3) % slots.length;
+    const cursorB = Math.floor(demoStep / 2) % slots.length;
+    slots.forEach((slot, i) => {
+      slot.className = "message";
+      slot.textContent = `#${i + 1}`;
+      if (i === cursorA && i === cursorB) {
+        slot.classList.add("cursor-both");
+      } else if (i === cursorA) {
+        slot.classList.add("accent");
+      } else if (i === cursorB) {
+        slot.classList.add("cursor-b");
+      }
+    });
+    consumerCardA?.classList.add("is-active");
+    consumerCardB?.classList.add("is-active-b");
+    if (animate) {
+      triggerPulse(demoStep % 2 === 0 ? ["pulse-a", "pulse-b"] : ["pulse-a"]);
+      flashEvent(
+        `analytics @ #${cursorA + 1} · audit-log replaying #${cursorB + 1}.`,
+      );
+    } else {
+      if (demoEventText) demoEventText.textContent = modes.stream.event;
+    }
+  } else {
+    const hot = demoStep % 2 === 0 ? 2 : 3;
+    slots.forEach((slot, i) => {
+      slot.className = "message faded";
+      slot.textContent = "·";
+      if (i === hot) {
+        slot.className = "message is-live-flash";
+        slot.textContent = "{ }";
+      }
+    });
+    consumerCardA?.classList.add("is-active");
+    consumerCardB?.classList.add("is-active");
+    if (animate) {
+      triggerPulse(["pulse-a", "pulse-b"]);
+      flashEvent("Live frame fanned out to dashboard & live-view.");
+      ephemeralClearTimer = setTimeout(() => {
+        if (activeMode !== "ephemeral") return;
+        slots.forEach((slot) => {
+          slot.className = "message faded";
+          slot.textContent = "·";
+        });
+        consumerCardA?.classList.remove("is-active");
+        consumerCardB?.classList.remove("is-active");
+      }, 950);
+    } else {
+      if (demoEventText) demoEventText.textContent = modes.ephemeral.event;
+    }
+  }
+}
+
+function stopDemoLoop() {
+  clearInterval(demoTimer);
+  demoTimer = undefined;
+}
+
+function startDemoLoop() {
+  stopDemoLoop();
+  if (!deliveryDemo || demoPaused || !demoInView) return;
+  demoTimer = setInterval(() => {
+    demoStep += 1;
+    renderDemoFrame(true);
+  }, 1900);
+}
+
+if (deliveryDemo) {
+  renderDemoFrame(false);
+  if (demoToggle) {
+    demoToggle.addEventListener("click", () => {
+      demoPaused = !demoPaused;
+      deliveryDemo.classList.toggle("demo-paused", demoPaused);
+      demoToggle.setAttribute("aria-pressed", String(demoPaused));
+      demoToggle.setAttribute(
+        "aria-label",
+        demoPaused ? "Play delivery simulation" : "Pause delivery simulation",
+      );
+      demoToggle
+        .querySelector("path")
+        .setAttribute("d", demoPaused ? "M7 5l7 5-7 5Z" : "M7 5v10M13 5v10");
+      if (demoPaused) stopDemoLoop();
+      else {
+        demoStep += 1;
+        renderDemoFrame(true);
+        startDemoLoop();
+      }
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        demoInView = entries.some((entry) => entry.isIntersecting);
+        if (demoInView) startDemoLoop();
+        else stopDemoLoop();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(deliveryDemo);
+  } else {
+    startDemoLoop();
+  }
+}
+
+bindTabs('.delivery-tabs [role="tab"]', (tab) => {
+  activeMode = tab.dataset.mode;
+  const mode = modes[activeMode];
+  document
+    .querySelector("#delivery-panel")
+    .setAttribute("aria-labelledby", tab.id);
+  document.querySelector("#mode-label").textContent = mode.label;
+  const title = document.querySelector("#mode-title");
+  title.replaceChildren(
+    ...mode.title
+      .split("\n")
+      .flatMap((line, index) =>
+        index
+          ? [document.createElement("br"), document.createTextNode(line)]
+          : [document.createTextNode(line)],
+      ),
+  );
+  document.querySelector("#mode-description").textContent = mode.description;
+  document.querySelector("#mode-features").replaceChildren(
+    ...mode.features.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
+  document.querySelector("#mode-link").textContent = mode.link;
+  document.querySelector("#mode-link").href = `docs/${mode.path}`;
+  document.querySelector("#demo-topic").textContent = mode.topic;
+  document.querySelector("#consumer-a").textContent = mode.consumers[0];
+  document.querySelector("#consumer-b").textContent = mode.consumers[1];
+  document.querySelector("#demo-event").textContent = mode.event;
+  document.querySelector("#demo-note").textContent = mode.note;
+  demoStep = 0;
+  renderDemoFrame(!demoPaused);
+  startDemoLoop();
+});
+
+const installs = {
+  docker:
+    "# Get the source\ngit clone https://github.com/absmach/fluxmq.git\ncd fluxmq\n\n# Start the broker\ndocker compose \\\n  -f deployments/docker/compose.yaml up -d",
+  source:
+    "# Get the source\ngit clone https://github.com/absmach/fluxmq.git\ncd fluxmq\n\n# Build and run\nmake build\n./build/fluxmq --config examples/no-cluster.yaml",
+};
+let activeInstall = "docker";
+let copyTimer;
+const consoleScreens = {
+  protocols: {
+    src: "assets/screens/console-protocols.png",
+    alt: "FluxMQ Svelte console displaying live incoming publish rates across MQTT TCP, WebSocket, HTTP, CoAP, AMQP 0.9.1, and AMQP 1.0 simultaneously.",
+  },
+  overview: {
+    src: "assets/screens/console-overview.png",
+    alt: "FluxMQ cluster overview showing active connections, incoming and outgoing throughput, subscriptions, and per-node load balance across 3 nodes.",
+  },
+  sessions: {
+    src: "assets/screens/console-sessions.png",
+    alt: "FluxMQ sessions inventory broken down by MQTT 3.1.1 TCP, WebSocket, AMQP 0.9.1 TCP, and AMQP 1.0 TCP across 3 cluster nodes.",
+  },
+  queues: {
+    src: "assets/screens/console-queues.png",
+    alt: "FluxMQ durable queues view showing live pending message depth, ACK and NACK throughput curves, and queue inventory across nodes.",
+  },
+  cluster: {
+    src: "assets/screens/console-cluster.png",
+    alt: "FluxMQ cluster nodes inventory showing fluxmq-0 as embedded etcd leader alongside healthy peers fluxmq-1 and fluxmq-2 with per-node throughput.",
+  },
+};
+const consoleImg = document.querySelector("#console-image");
+const consoleStage = document.querySelector("#console-stage");
+if (consoleImg && consoleStage) {
+  bindTabs('.console-tabs [role="tab"]', (tab) => {
+    const view = consoleScreens[tab.dataset.screen];
+    if (!view) return;
+    consoleStage.setAttribute("aria-labelledby", tab.id);
+    consoleImg.src = view.src;
+    consoleImg.alt = view.alt;
+  });
+}
+
+bindTabs('.code-tabs [role="tab"]', (tab) => {
+  activeInstall = tab.dataset.install;
+  document.querySelector("#code-panel").setAttribute("aria-labelledby", tab.id);
+  const code = document.querySelector("#install-code");
+  code.replaceChildren(
+    ...installs[activeInstall].split("\n").flatMap((line, index) => {
+      const node = line.startsWith("#")
+        ? Object.assign(document.createElement("span"), {
+            className: "code-comment",
+            textContent: line,
+          })
+        : document.createTextNode(line);
+      return index ? [document.createTextNode("\n"), node] : [node];
+    }),
+  );
+  document.querySelector("#install-note").textContent =
+    activeInstall === "docker"
+      ? "Requires Git and Docker with Compose."
+      : "Requires Git, Go, and Make. See the repo for toolchain versions.";
+  document.querySelector("#copy-code span").textContent = "Copy commands";
+  clearTimeout(copyTimer);
+});
+const copyButton = document.querySelector("#copy-code");
+if (copyButton) {
+  copyButton.addEventListener("click", async () => {
+    const label = copyButton.querySelector("span");
+    const status = document.querySelector("#copy-status");
+    try {
+      await navigator.clipboard.writeText(installs[activeInstall]);
+      label.textContent = "Copied!";
+      status.textContent = "Commands copied to clipboard.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector("#install-code"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = "Select & copy";
+      status.textContent =
+        "Commands selected. Use your browser’s copy command.";
+    }
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      label.textContent = "Copy commands";
+    }, 2500);
+  });
+}

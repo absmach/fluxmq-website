@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#385fd0" />
+    <title>Durable Queues — FluxMQ Docs</title>
+    <meta name="description" content="Persistent queue system for MQTT and AMQP — durable work queues and stream queues with consumer groups, acknowledgments, and append-only log storage" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/fluxmq-favicon.svg" />
+    <link rel="preload" href="../../../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <script>(function(){try{var t=localStorage.getItem("fluxmq-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+    <script src="../../../app.js" defer></script>
+    <script src="../../../docs-ui.js" defer></script>
+    <script src="../../../assets/mermaid.min.js" defer></script>
+  </head>
+  <body class="docs-body" data-docs-root="../../">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="../../../">Overview</a
+          ><a href="../../../capabilities/">Capabilities</a
+          ><a href="../../../security/">Security</a
+          ><a href="../../../about/">About</a
+          ><a href="../../" aria-current="page">Docs</a>
+          <a class="github-link" href="https://github.com/absmach/fluxmq"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+          </button>
+          <a class="button button-small" href="../../../#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="doc-mobile-bar">
+      <div class="container doc-mobile-inner">
+        <button type="button" class="doc-sidebar-toggle" id="doc-sidebar-toggle" aria-expanded="false" aria-controls="doc-sidebar">
+          <span>☰</span> Docs menu
+        </button>
+        <span class="mono doc-mobile-crumb">Messaging</span>
+      </div>
+    </div>
+
+    <div class="container doc-shell">
+      <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+        <div class="doc-search-wrap">
+          <label class="sr-only" for="doc-search-input">Search documentation</label>
+          <input
+            type="search"
+            id="doc-search-input"
+            class="doc-search-input"
+            placeholder="Search docs…  (/)"
+            autocomplete="off"
+          />
+          <div id="doc-search-results" class="doc-search-results" hidden></div>
+        </div>
+        <nav class="doc-nav"><a class='doc-nav-link' href='../../'>Introduction</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Getting Started</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../getting-started/quick-start-docker/'>Quick Start (Docker)</a>
+<a class='doc-nav-link' href='../../getting-started/first-message/'>First Message</a>
+<a class='doc-nav-link' href='../../getting-started/first-durable-queue/'>First Durable Queue</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Concepts</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../concepts/broker/'>Broker</a>
+<a class='doc-nav-link' href='../../concepts/topics/'>Topics</a>
+<a class='doc-nav-link' href='../../concepts/queues/'>Queue Types</a>
+<a class='doc-nav-link' href='../../concepts/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../concepts/shared-subscriptions/'>Shared Subscriptions</a>
+<a class='doc-nav-link' href='../../concepts/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../concepts/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Architecture</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../architecture/overview/'>Overview</a>
+<a class='doc-nav-link' href='../../architecture/routing/'>Routing</a>
+<a class='doc-nav-link' href='../../architecture/hooks/'>Blocking Hooks</a>
+<a class='doc-nav-link' href='../../architecture/webhooks/'>Webhook System</a>
+<a class='doc-nav-link' href='../../architecture/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../architecture/raft-groups/'>Queue Replication Groups (Raft)</a>
+<a class='doc-nav-link' href='../../architecture/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Messaging</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../messaging/publishing-messages/'>Publishing Messages</a>
+<a class='doc-nav-link' href='../../messaging/consuming-messages/'>Consuming Messages</a>
+<a class='doc-nav-link' href='../../messaging/durable-queues/' aria-current="page">Durable Queues</a>
+<a class='doc-nav-link' href='../../messaging/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../messaging/example/'>Example</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Configuration</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../configuration/server/'>Server</a>
+<a class='doc-nav-link' href='../../configuration/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../configuration/clustering/'>Clustering</a>
+<a class='doc-nav-link' href='../../configuration/security/'>Security</a>
+<a class='doc-nav-link' href='../../configuration/hot-reload/'>Hot Reload</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Clients</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../clients/mqtt/'>MQTT</a>
+<a class='doc-nav-link' href='../../clients/http/'>HTTP</a>
+<a class='doc-nav-link' href='../../clients/go-client/'>Go Client</a>
+<a class='doc-nav-link' href='../../clients/websocket/'>WebSocket</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Deployment</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../deployment/running-cluster/'>Running Cluster</a>
+<a class='doc-nav-link' href='../../deployment/running-in-production/'>Running in Production</a>
+<a class='doc-nav-link' href='../../deployment/internal-amqp-local-principals/'>Internal AMQP Local Principals</a>
+<a class='doc-nav-link' href='../../deployment/health-readiness/'>Health &amp; Readiness</a>
+<a class='doc-nav-link' href='../../deployment/performance-tuning/'>Performance Tuning</a></div></div>
+<a class='doc-nav-link' href='../../comparison/'>Comparison</a>
+<a class='doc-nav-link' href='../../roadmap/'>Development Roadmap</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Reference</div><div class='doc-nav-children'><div class='doc-nav-group'><div class='doc-nav-heading mono'>Admin API</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../reference/admin-api/admin/'>Admin</a>
+<a class='doc-nav-link' href='../../reference/admin-api/sessions/'>Sessions</a>
+<a class='doc-nav-link' href='../../reference/admin-api/subscriptions/'>Subscriptions</a>
+<a class='doc-nav-link' href='../../reference/admin-api/health/'>Health</a></div></div>
+<a class='doc-nav-link' href='../../reference/configuration-reference/'>Configuration Reference</a>
+<a class='doc-nav-link' href='../../reference/queue-service/'>Queue Service API</a>
+<a class='doc-nav-link' href='../../reference/cli-reference/'>CLI Reference</a>
+<a class='doc-nav-link' href='../../reference/protocol-reference/'>Protocol Reference</a></div></div></nav>
+      </aside>
+
+      <main id="main" class="doc-main">
+        <header class="doc-header">
+          <div class="eyebrow">MESSAGING</div>
+          <h1>Durable Queues</h1>
+          <p class="doc-lead">Persistent queue system for MQTT and AMQP — durable work queues and stream queues with consumer groups, acknowledgments, and append-only log storage</p>
+        </header>
+        <article class="doc-prose">
+          <p><strong>Last Updated:</strong> 12th February 2026</p>
+<p>This page covers FluxMQ's two persistent queue types: <strong>durable queues</strong> (work queue semantics) and <strong>stream queues</strong> (append-only log semantics). Both are shared across MQTT, AMQP 1.0, and AMQP 0.9.1.</p>
+<p>For an overview of all three queue types (including ephemeral queues), see <a href="../../concepts/queues/">Queue Types</a>.</p>
+<h2 id="overview">Overview</h2>
+<p>Persistent queues are built around a simple model:</p>
+<ul>
+<li>Producers publish to <code>$queue/&lt;queue-name&gt;/...</code>.</li>
+<li>The broker appends the message to the queue's log (durable storage).</li>
+<li>Consumers join a <strong>consumer group</strong> and receive messages from that log.</li>
+<li>What happens next depends on the queue type:</li>
+</ul>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th></th>
+<th>Durable (Classic)</th>
+<th>Stream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ack</strong></td>
+<td>Remove from pending list, advance truncation point</td>
+<td>Checkpoint cursor position</td>
+</tr>
+<tr>
+<td><strong>Nack</strong></td>
+<td>Redeliver the message (with backoff)</td>
+<td>No-op (replay via cursor seek)</td>
+</tr>
+<tr>
+<td><strong>Reject</strong></td>
+<td>Discard message (future: DLQ)</td>
+<td>Advance cursor past message</td>
+</tr>
+<tr>
+<td><strong>Retention</strong></td>
+<td>Truncate after all groups ack</td>
+<td>Time/size/count policy</td>
+</tr>
+<tr>
+<td><strong>Redelivery</strong></td>
+<td>Automatic (visibility timeout + work stealing)</td>
+<td>Manual (consumer restarts from checkpoint)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Design rule:</strong> Do not overload ack semantics. "Ack" means "processed, remove it" in a durable queue and "checkpoint my position" in a stream. If you need both task processing and replay for the same data, use two queues with overlapping topic bindings.</p>
+</blockquote>
+<h2 id="do-mqtt-producers-need-queue">Do MQTT Producers Need <code>$queue/</code>?</h2>
+<p>To <em>address</em> a queue, yes. To have a message stored in one, not necessarily.</p>
+<ul>
+<li>Publish to <code>$queue/orders/...</code> goes through the queue manager: log storage, consumer groups, and acks. The <code>$queue/</code> prefix is what activates queue semantics, whether the target is an ephemeral, durable, or stream queue.</li>
+<li>Publish to <code>sensors/temp</code> goes through normal pub/sub routing — subscriptions, retained, cluster pub/sub — <strong>and</strong> is additionally appended to any queue whose configured <code>topics</code> pattern matches it.</li>
+</ul>
+<p>So a queue bound to <code>sensors/#</code> captures ordinary publishes to <code>sensors/temp</code> without the publisher addressing it or knowing it exists. Only a <code>$queue/</code> publish is <em>routed</em> to the queue manager; a matching pattern is what gets an ordinary publish <em>stored</em>. See <a href="#capturing-ordinary-topics">Capturing Ordinary Topics</a>.</p>
+<h2 id="architecture">Architecture</h2>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>┌──────────────┐  ┌──────────────┐  ┌───────────────┐
+│ MQTT Broker  │  │ AMQP Broker  │  │ AMQP091 Broker│
+│ (TCP/WS/     │  │ (AMQP 1.0)   │  │ (AMQP 0.9.1)  │
+│ HTTP/CoAP)   │  │              │  │               │
+└──────┬───────┘  └───────┬──────┘  └──────┬────────┘
+       │                  │                │
+       └──────────────────┼────────────────┘
+                          ▼
+              ┌─────────────────────────┐
+              │ Shared Queue Manager    │
+              │ - Topic bindings        │
+              │ - Consumer groups       │
+              │ - Retention loop        │
+              └───────────┬─────────────┘
+                          ▼
+              ┌─────────────────────────┐
+              │ Log Storage (AOL)       │
+              └─────────────────────────┘
+</code></pre></div>
+<h2 id="queue-name-topic-and-routing-key">Queue Name, Topic, and Routing Key</h2>
+<p>Queue topics follow this convention:</p>
+<ul>
+<li>Queue root: <code>$queue/&lt;name&gt;</code></li>
+<li>Routing key: everything after the root (optional)</li>
+</ul>
+<p>Examples:</p>
+<ul>
+<li><code>$queue/orders</code> (root only)</li>
+<li><code>$queue/orders/created</code> (routing key <code>created</code>)</li>
+<li><code>$queue/orders/images/png</code> (routing key <code>images/png</code>)</li>
+</ul>
+<p>When you subscribe to <code>$queue/orders/images/#</code>, FluxMQ treats:</p>
+<ul>
+<li>queue name: <code>orders</code></li>
+<li>group filter pattern: <code>images/#</code></li>
+</ul>
+<p>That pattern is applied inside the queue manager (not in the normal pub/sub router).</p>
+<h2 id="wildcard-patterns-and-routing-key-filtering">Wildcard Patterns and Routing Key Filtering</h2>
+<p>Queue subscriptions support MQTT-style wildcards (<code>+</code> for single level, <code>#</code> for multiple levels). However, the wildcard handling is split into two stages:</p>
+<ol>
+<li><strong>Queue binding</strong>: The queue itself is bound to <code>$queue/&lt;name&gt;/#</code> (captures all messages for that queue)</li>
+<li><strong>Consumer filter</strong>: The pattern after the queue name filters messages during delivery</li>
+</ol>
+<h3 id="example-1-simple-queue">Example 1: Simple Queue</h3>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>Subscribe:  $queue/orders
+Publish:    $queue/orders
+</code></pre></div>
+<ul>
+<li>Queue name: <code>orders</code></li>
+<li>Consumer filter: (none)</li>
+<li>All messages to <code>$queue/orders</code> are delivered</li>
+</ul>
+<h3 id="example-2-single-level-routing-key">Example 2: Single-Level Routing Key</h3>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>Subscribe:  $queue/orders/images
+Publish:    $queue/orders/images
+</code></pre></div>
+<ul>
+<li>Queue name: <code>orders</code></li>
+<li>Consumer filter: <code>images</code></li>
+<li>Only messages with routing key <code>images</code> are delivered</li>
+</ul>
+<h3 id="example-3-multi-level-wildcard">Example 3: Multi-Level Wildcard</h3>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>Subscribe:  $queue/orders/images/#
+Publish:    $queue/orders/images/png
+Publish:    $queue/orders/images/resize/thumbnail
+</code></pre></div>
+<ul>
+<li>Queue name: <code>orders</code></li>
+<li>Consumer filter: <code>images/#</code></li>
+<li>Queue binding: <code>$queue/orders/#</code> (captures everything)</li>
+<li>During delivery, filter <code>images/#</code> matches <code>images/png</code> and <code>images/resize/thumbnail</code></li>
+</ul>
+<h3 id="example-4-single-level-wildcard">Example 4: Single-Level Wildcard</h3>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>Subscribe:  $queue/orders/+/images/#
+Publish:    $queue/orders/eu/images/resize
+Publish:    $queue/orders/us/images/png
+</code></pre></div>
+<ul>
+<li>Queue name: <code>orders</code></li>
+<li>Consumer filter: <code>+/images/#</code></li>
+</ul>
+<p>Flow for publish to <code>$queue/orders/eu/images/resize</code>:</p>
+<ol>
+<li><code>FindMatchingQueues("$queue/orders/eu/images/resize")</code> matches queue <code>orders</code> (bound to <code>$queue/orders/#</code>)</li>
+<li>Message stored in queue with topic <code>$queue/orders/eu/images/resize</code></li>
+<li>During delivery, routing key is extracted: <code>eu/images/resize</code></li>
+<li>Filter <code>+/images/#</code> matches:
+   - <code>+</code> matches <code>eu</code>
+   - <code>images</code> matches <code>images</code>
+   - <code>#</code> matches <code>resize</code></li>
+<li>Message delivered to consumer</li>
+</ol>
+<h3 id="example-5-multiple-consumer-groups-with-different-filters">Example 5: Multiple Consumer Groups with Different Filters</h3>
+<p>One queue can have multiple consumer groups with different filter patterns:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code># Group A: processes all EU orders
+Subscribe:  $queue/orders/eu/#
+            (consumer-group: &quot;eu-processors&quot;)
+
+# Group B: processes all image-related orders
+Subscribe:  $queue/orders/+/images/#
+            (consumer-group: &quot;image-processors&quot;)
+
+# Publish
+Publish:    $queue/orders/eu/images/resize
+</code></pre></div>
+<p>Both groups receive the message because:
+- Group A filter <code>eu/#</code> matches <code>eu/images/resize</code>
+- Group B filter <code>+/images/#</code> matches <code>eu/images/resize</code></p>
+<h3 id="key-points">Key Points</h3>
+<ul>
+<li>The <strong>publisher must always use the <code>$queue/</code> prefix</strong> for messages to be routed through the queue manager</li>
+<li>The queue is bound to <code>$queue/&lt;name&gt;/#</code> regardless of the subscription pattern</li>
+<li>Wildcard filtering happens at <strong>delivery time</strong>, not at publish time</li>
+<li>Multiple consumer groups can have different filters on the same queue</li>
+</ul>
+<h2 id="routing-model-how-messages-find-queues">Routing Model (How Messages Find Queues)</h2>
+<p>FluxMQ uses <strong>topic patterns on queues</strong> to decide where a publish should be stored. This is a fan-out model: one publish can land in multiple queues if multiple patterns match.</p>
+<ul>
+<li>Each queue has one or more topic patterns (MQTT wildcard syntax).</li>
+<li>On publish, the queue manager calls <code>FindMatchingQueues(topic)</code> and appends the message to every matching queue.</li>
+<li>Patterns are matched against <strong>every</strong> publish, not only <code>$queue/...</code> addresses. See <a href="#capturing-ordinary-topics">Capturing Ordinary Topics</a>.</li>
+<li>If <strong>no queue matches</strong>, FluxMQ creates an <strong><a href="../../concepts/queues/#ephemeral-queue">ephemeral queue</a></strong> whose name and pattern equal the topic, then appends. Ephemeral queues are in-memory, best-effort, and cleaned up after the last consumer disconnects.</li>
+<li>If no queues are configured at all, FluxMQ creates a reserved <code>mqtt</code> queue that matches <code>$queue/#</code> so queue publishes always have a landing zone.</li>
+</ul>
+<p>In production, prefer explicit <code>queues:</code> configuration so queue names, types, and bindings are stable. Ephemeral queues are a development convenience — they prevent silent message loss but don't provide durability or delivery guarantees. See <a href="../../concepts/queues/">Queue Types</a> for when to use each type.</p>
+<div class='doc-mermaid'><pre class='mermaid'>flowchart LR
+  P[Publish $queue/... or queue-capable AMQP] --&gt; QM[Queue Manager]
+  QM --&gt; Match[Match topic against queue patterns]
+  Match --&gt; Q1[Queue A log]
+  Match --&gt; Q2[Queue B log]
+  Match --&gt; QN[Queue N log]
+  QM --&gt; Deliver[Delivery loop]
+  Deliver --&gt; Local[Local consumers MQTT/AMQP]
+  Deliver --&gt; Remote[Remote consumers via cluster]</pre></div>
+<h2 id="capturing-ordinary-topics">Capturing Ordinary Topics</h2>
+<p>A queue's <code>topics</code> patterns are not restricted to <code>$queue/...</code>. A pattern may
+bind an ordinary pub/sub topic, and every publish matching it is appended to the
+queue — on MQTT, AMQP 0.9.1 and AMQP 1.0 alike, whatever the publisher intended.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">queues:
+  - name: &quot;messages&quot;
+    topics:
+      - &quot;m/#&quot;          # captures ordinary pub/sub traffic, not just $queue/messages/...
+</code></pre></div>
+<p>With that queue configured, an MQTT client publishing <code>m/acme/c/temp</code> reaches its
+normal subscribers <strong>and</strong> has the message persisted in <code>messages</code>. Capture is in
+addition to pub/sub delivery, never instead of it: the publisher does not opt in,
+does not address the queue, and cannot tell that it happened.</p>
+<p>It also does not wait for it. The persistence happens shortly after the publish
+rather than as part of it, so a message is delivered to subscribers and
+acknowledged before it is necessarily in the queue — see
+<a href="#when-capture-fails">When capture fails</a>.</p>
+<p>Three consequences worth knowing:</p>
+<ul>
+<li><strong>The queue's <code>topics</code> pattern is what grants persistence.</strong> No publisher-side
+  permission distinguishes "publish this topic" from "persist this topic" — see
+  <a href="../../configuration/security/#local-principals-and-capture">Local principals and capture</a>.</li>
+<li><strong>Only the ingress node captures.</strong> A publish forwarded to another node for
+  fan-out arrives through the cluster's forward path, which delivers to local
+  subscribers without re-appending, so a message is stored once per matching queue.</li>
+<li><strong>Explicit queue publishes are not captured twice.</strong> A publish addressed to
+  <code>$queue/&lt;name&gt;/...</code> takes the queue route directly; the capture step is skipped
+  for it.</li>
+</ul>
+<h3 id="when-capture-fails">When capture fails</h3>
+<p>Capture does not run on the publish path. Matching queues are resolved on the
+publishing goroutine — an in-memory index lookup — and the storage work is handed
+to a bounded dispatcher. Enqueueing never blocks, so neither the publishing
+client's acknowledgement nor the subscribers of a matching topic wait on a queue's
+storage, however slow it is.</p>
+<p>A capture that then fails does not fail the publish either. The publisher did not
+ask for persistence, is told nothing about it, and the append carries no
+durability barrier, so failing the publish would deny every subscriber the message
+without buying any guarantee. Each matching queue is a separate job, so one
+failing queue neither stops the others nor hides them.</p>
+<p>Both properties make loss invisible to the publisher by design, so watch it from
+the operator plane. <code>GET /api/v1/stats</code> reports two counters under <code>queues</code>:</p>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th>Counter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capture_failures</code></td>
+<td>The append was attempted and did not succeed, or the queue's configuration could not be read. Counted per queue, so a publish missing two of its matching queues counts twice.</td>
+</tr>
+<tr>
+<td><code>capture_dropped</code></td>
+<td>The append was never attempted, because the backlog was full or shutdown drained past its deadline.</td>
+</tr>
+</tbody>
+</table></div>
+<p>They answer different questions. A rising <code>capture_dropped</code> means capture cannot
+keep up with the publish rate, or a queue's store has stalled long enough to fill
+its backlog. A rising <code>capture_failures</code> means the store is reachable but
+rejecting writes.</p>
+<p>When a backlog fills, the <strong>newest</strong> job is dropped. A saturated queue therefore
+holds a contiguous prefix of the stream: a consumer knows it has everything up to
+the moment capture saturated, rather than a log with a hole in the middle.</p>
+<p>Ordering is preserved per queue. A queue is always handled by the same dispatcher
+lane, so its appends land in publish order even though the work is asynchronous.</p>
+<p>Lanes are shared rather than one per queue, so the broker's goroutine count does
+not follow its queue count. The trade is that a stalled queue also stalls the
+unrelated queues hashed to the same lane, until its backlog fills and jobs start
+being dropped. Raise <code>queue_manager.capture_workers</code> where many queues bind
+ordinary topics and one of them may block.</p>
+<p>On shutdown the dispatcher drains what it has queued, bounded by
+<code>queue_manager.capture_drain_timeout</code>. Anything it could not write is counted in
+<code>capture_dropped</code> like any other loss.</p>
+<p>An append already in progress cannot be interrupted — the queue store takes no
+context — so a worker may still be inside one when that budget expires. The broker
+then reports an unclean shutdown and <strong>deliberately releases nothing that worker
+could still be using</strong>, because closing a store underneath an in-flight append
+corrupts a segment it holds. Three things are left as they are:</p>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th>Left open</th>
+<th>Why it is reachable from a stuck capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster</td>
+<td>A capture job forwards to nodes holding queues this one does not know, so a worker may still be using the transport.</td>
+</tr>
+<tr>
+<td>Queue log store</td>
+<td>The append itself.</td>
+</tr>
+<tr>
+<td>Broker store</td>
+<td>The cluster holds it, so it is reachable through the forward above.</td>
+</tr>
+</tbody>
+</table></div>
+<p>They are leaked into process exit instead, which is the cheaper failure. A log
+line names the cause.</p>
+<aside class='doc-callout is-warn'><span class='doc-callout-label mono'>WARNING</span><div class='doc-callout-body'><p>On the <code>badger</code> storage backend this means the <strong>broker</strong> store is not closed
+  cleanly either, so session and retained writes are not flushed and the next
+  start replays the value log to recover them. A queue whose storage stalls
+  therefore costs more than that queue: raise <code>capture_drain_timeout</code> if a slow
+  store makes unclean shutdown routine, rather than treating it as harmless.</p></div></aside>
+<p>When shutdown is clean, the three are released in that same order — cluster
+first, so no request arrives for a store that is closing.</p>
+<p>The one job a worker is still writing is not counted in <code>capture_dropped</code>: its
+outcome is genuinely unknown, since the append may yet succeed, and the worker
+accounts for it either way once the store returns.</p>
+<p>A publisher that needs a persistence guarantee does not rely on capture at all.
+Use an exact publish target, whose append is synced before the publisher confirm
+and does fail the publish — see
+<a href="../../configuration/security/#local-principals-and-capture">Local principals and capture</a>.</p>
+<h3 id="delivery-address-of-a-captured-message">Delivery address of a captured message</h3>
+<p>Consumers address queues through <code>$queue/</code>, so a captured message is rewritten
+into that space before delivery. The source topic is preserved after the queue
+root:</p>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th>Queue (pattern)</th>
+<th>Published topic</th>
+<th>Consumer receives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>messages</code> (<code>m/#</code>)</td>
+<td><code>m/acme/temp</code></td>
+<td><code>$queue/messages/m/acme/temp</code></td>
+</tr>
+<tr>
+<td><code>messages</code> (<code>m/#</code>)</td>
+<td><code>$queue/messages/x</code></td>
+<td><code>$queue/messages/x</code> (already canonical)</td>
+</tr>
+<tr>
+<td><code>m</code> (<code>m/#</code>)</td>
+<td><code>m/acme/temp</code></td>
+<td><code>$queue/m/acme/temp</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class='doc-callout is-warn'><span class='doc-callout-label mono'>WARNING</span><div class='doc-callout-body'><p>The last row is a rough edge. When the published topic already begins with the
+  queue's own name, that leading level is absorbed rather than repeated, so
+  <code>$queue/m/acme/temp</code> is ambiguous between a capture of <code>m/acme/temp</code> in queue
+  <code>m</code> and an explicit publish to <code>$queue/m/acme/temp</code>. Consumers that need the
+  exact source topic should not reconstruct it from the delivery address. Naming
+  a queue differently from the first level of its pattern avoids the case
+  entirely.</p></div></aside>
+<h2 id="walkthrough-queue-message-lifecycle">Walkthrough: Queue Message Lifecycle</h2>
+<p>This is the “classic” (work queue) lifecycle:</p>
+<ol>
+<li>Producer publishes to a <code>$queue/&lt;name&gt;/...</code> topic (or a queue-capable AMQP address).</li>
+<li>Queue manager matches the topic against queue bindings and appends to the queue log(s).</li>
+<li>A consumer group claims a message at some offset; the message becomes pending (tracked in the PEL).</li>
+<li>The broker delivers the message to the chosen consumer.</li>
+<li>The consumer acks/nacks/rejects; the queue manager updates group state and may advance the safe truncation point.</li>
+</ol>
+<div class='doc-mermaid'><pre class='mermaid'>sequenceDiagram
+  participant P as Producer
+  participant B as Broker
+  participant Q as Queue Manager
+  participant C as Consumer
+  P-&gt;&gt;B: PUBLISH $queue/orders/...
+  B-&gt;&gt;Q: Publish(topic, payload, properties)
+  Q-&gt;&gt;Q: Append to log (offset N)
+  Q--&gt;&gt;C: Deliver (message-id=orders:N, group-id=...)
+  C-&gt;&gt;B: PUBLISH .../$ack (message-id, group-id)
+  B-&gt;&gt;Q: Ack(queue=orders, message-id, group-id)
+  Q-&gt;&gt;Q: Remove from PEL, advance committed offset</pre></div>
+<h2 id="queue-addressing">Queue Addressing</h2>
+<p>Queue topics use <code>$queue/&lt;queue-name&gt;/...</code>.</p>
+<h3 id="mqtt">MQTT</h3>
+<ul>
+<li>Publish: <code>$queue/orders</code></li>
+<li>Publish with routing key: <code>$queue/orders/eu/images/resize</code></li>
+<li>Subscribe to a pattern: <code>$queue/orders/#</code> or <code>$queue/orders/+/images/#</code></li>
+<li>Ack: <code>$queue/orders/$ack</code></li>
+<li>Nack: <code>$queue/orders/$nack</code></li>
+<li>Reject: <code>$queue/orders/$reject</code></li>
+</ul>
+<h3 id="amqp-091">AMQP 0.9.1</h3>
+<p>AMQP 0.9.1 clients can interact with queues in multiple ways:</p>
+<p><strong>Direct queue publish</strong> (default exchange with <code>$queue/</code> routing key):</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>exchange: &quot;&quot; (default)
+routing_key: &quot;$queue/orders&quot;
+routing_key: &quot;$queue/orders/eu/images/resize&quot;  # with routing key
+</code></pre></div>
+<p><strong>Stream queue publish</strong> (declare queue with <code>x-queue-type: stream</code>):</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>exchange: &quot;&quot; (default)
+routing_key: &quot;my-stream&quot;  # queue name without $queue/ prefix
+</code></pre></div>
+<p><strong>Exchange-based routing</strong> (bind queue to exchange):</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>queue.bind(queue=&quot;orders&quot;, exchange=&quot;my-exchange&quot;, routing_key=&quot;orders.#&quot;)
+publish(exchange=&quot;my-exchange&quot;, routing_key=&quot;orders.eu.images&quot;)
+</code></pre></div>
+<p><strong>Consume from queue</strong>:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>basic.consume(queue=&quot;$queue/orders/#&quot;)
+basic.consume(queue=&quot;$queue/orders/+/images/#&quot;)
+basic.consume(queue=&quot;my-stream&quot;)  # stream queue by name
+</code></pre></div>
+<p><strong>Acknowledgments</strong>:
+- <code>basic.ack</code> → Ack
+- <code>basic.nack(requeue=true)</code> → Nack (retry)
+- <code>basic.reject(requeue=false)</code> → Reject (DLQ)</p>
+<h4 id="exchanges-and-bindings-are-per-connection">Exchanges and Bindings Are Per-Connection</h4>
+<blockquote>
+<p><strong>Important difference from RabbitMQ:</strong> In FluxMQ, AMQP 0.9.1 exchanges and bindings are <strong>per-connection routing state</strong>. They are not shared across connections, not visible to other clients, and not persisted to disk — even when declared as <code>durable</code>.</p>
+</blockquote>
+<p>FluxMQ's actual routing layer is topic-based: queues are matched by topic patterns, not by server-side exchange state. When an AMQP 0.9.1 client declares an exchange and binds a queue to it, the channel stores that binding locally. On publish, the channel consults its local binding table to translate <code>exchange + routing_key</code> into a <code>$queue/&lt;queue&gt;/&lt;routing-key&gt;</code> topic, then routes through the shared queue manager like any other protocol.</p>
+<p>This means:</p>
+<ul>
+<li><strong>Client A declares an exchange and bindings → client B cannot see them.</strong> Each connection maintains its own exchange/binding state.</li>
+<li><strong>Exchanges don't survive reconnection.</strong> Clients must re-declare exchanges and bindings on every new connection (which is already standard practice in most AMQP 0.9.1 client libraries).</li>
+<li><strong><code>durable: true</code> on exchange.declare is accepted but does not persist.</strong> The flag is not rejected, but it has no effect — exchange state lives only in connection memory.</li>
+<li><strong>Passive exchange.declare checks local state only.</strong> It reports whether <em>this connection</em> has declared the exchange, not whether it exists server-wide.</li>
+</ul>
+<p><strong>Why this design</strong>: FluxMQ routes messages through a shared topic index on queues. Exchanges are a compatibility layer that translates AMQP 0.9.1 routing concepts into FluxMQ topic semantics. Building a second server-wide routing layer for exchanges would duplicate what the queue topic index already provides.</p>
+<p><strong>Practical impact</strong>: For most AMQP 0.9.1 usage patterns, this is transparent — clients typically declare exchanges and bindings on connection setup before publishing. If your application depends on exchanges being shared across connections (e.g., one client declares, another publishes), use direct <code>$queue/</code> routing keys with the default exchange instead.</p>
+<h2 id="consumer-groups">Consumer Groups</h2>
+<p>Consumer groups are what turn a queue log into a scalable worker pool:</p>
+<ul>
+<li>A single queue can have many groups (independent progress).</li>
+<li>A single group can have many consumers (load balancing).</li>
+<li>Each group has its own cursor state and (in classic mode) pending list.</li>
+</ul>
+<p>How to set the group ID depends on the protocol:</p>
+<ul>
+<li>MQTT v5: <code>consumer-group</code> user property on SUBSCRIBE.</li>
+<li>MQTT v3: falls back to client ID (acks require MQTT v5 user properties).</li>
+<li>AMQP 1.0: <code>consumer-group</code> in attach properties.</li>
+<li>AMQP 0.9.1: <code>x-consumer-group</code> argument on <code>basic.consume</code>.</li>
+</ul>
+<h3 id="mqtt-v5-example">MQTT v5 Example</h3>
+<div class='doc-code'><div class='doc-code-bar mono'><span>bash</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-bash">mosquitto_sub -V mqttv5 -p 1884 -t '$queue/orders/#' -q 1 \
+  -D subscribe user-property consumer-group workers
+</code></pre></div>
+<h3 id="amqp-091-example-go">AMQP 0.9.1 Example (Go)</h3>
+<div class='doc-code'><div class='doc-code-bar mono'><span>go</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-go">ch.Consume(
+    &quot;$queue/orders/#&quot;,  // queue
+    &quot;consumer-tag&quot;,     // consumer tag
+    false,              // auto-ack
+    false,              // exclusive
+    false,              // no-local
+    false,              // no-wait
+    amqp091.Table{
+        &quot;x-consumer-group&quot;: &quot;workers&quot;,
+    },
+)
+</code></pre></div>
+<h2 id="message-properties">Message Properties</h2>
+<p>Queue deliveries include properties that make acknowledgments and observability consistent across protocols:</p>
+<ul>
+<li><code>message-id</code> (required for ack/nack/reject)</li>
+<li><code>group-id</code> (consumer group name)</li>
+<li><code>queue</code> (queue name)</li>
+<li><code>offset</code> (sequence number)</li>
+</ul>
+<p>Stream deliveries also include:</p>
+<ul>
+<li><code>x-stream-offset</code></li>
+<li><code>x-stream-timestamp</code> (unix millis)</li>
+<li><code>x-work-committed-offset</code> (if primary group is configured)</li>
+<li><code>x-work-acked</code> (true when below committed offset)</li>
+<li><code>x-work-group</code> (primary work group name)</li>
+</ul>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<h3 id="mqtt_1">MQTT</h3>
+<p>Ack/Nack/Reject are implemented by publishing to:</p>
+<ul>
+<li><code>$queue/&lt;queue&gt;/$ack</code></li>
+<li><code>$queue/&lt;queue&gt;/$nack</code></li>
+<li><code>$queue/&lt;queue&gt;/$reject</code></li>
+</ul>
+<p>If you include a routing key (for example <code>$queue/orders/images/$ack</code>), the broker still derives the queue name from the first segment after <code>$queue/</code>.</p>
+<p>MQTT v5 user properties required:</p>
+<ul>
+<li><code>message-id</code></li>
+<li><code>group-id</code></li>
+</ul>
+<p>MQTT v3 can publish and subscribe to queue topics, but acknowledgments require MQTT v5 user properties.</p>
+<h3 id="amqp-10">AMQP 1.0</h3>
+<p>AMQP dispositions are mapped to queue acknowledgments:</p>
+<ul>
+<li>Accepted → Ack</li>
+<li>Released → Nack</li>
+<li>Rejected → Reject</li>
+</ul>
+<h3 id="amqp-091_1">AMQP 0.9.1</h3>
+<ul>
+<li><code>basic.ack</code>, <code>basic.nack</code>, <code>basic.reject</code> map to Ack/Nack/Reject</li>
+</ul>
+<h4 id="stream-commit-amqp-091">Stream Commit (AMQP 0.9.1)</h4>
+<p>If a stream group has auto-commit disabled, AMQP 0.9.1 can explicitly commit offsets by publishing to:</p>
+<ul>
+<li><code>$queue/&lt;queue&gt;/$commit</code></li>
+</ul>
+<p>Headers:</p>
+<ul>
+<li><code>x-group-id</code></li>
+<li><code>x-offset</code></li>
+</ul>
+<h2 id="queue-types">Queue Types</h2>
+<h3 id="classic-work-queue">Classic (Work Queue)</h3>
+<p>Classic queues are optimized for "do work once" semantics:</p>
+<ul>
+<li>Messages are <strong>claimed</strong> and tracked in a Pending Entry List (PEL)</li>
+<li><code>ack</code> removes a message from the PEL; <code>nack</code> makes it eligible for redelivery; <code>reject</code> removes it (DLQ wiring is incomplete)</li>
+<li>A visibility timeout plus work stealing prevents stuck consumers from stalling progress</li>
+<li>The safe truncation point is derived from group state (see cursor/committed below)</li>
+</ul>
+<h4 id="classic-mode-delivery-flow">Classic Mode Delivery Flow</h4>
+<ol>
+<li>Consumer requests messages via <code>ClaimBatch</code></li>
+<li>Manager reads message from queue log at cursor position</li>
+<li><strong>Creates PEL entry</strong>: <code>{ offset, consumerID, claimedAt, deliveryCount }</code></li>
+<li>Advances cursor to next position</li>
+<li>Delivers message to consumer</li>
+<li>On <code>ack</code>: removes PEL entry, advances committed offset</li>
+<li>On <code>nack</code>: resets PEL entry for redelivery</li>
+<li>On timeout: message becomes stealable by other consumers</li>
+</ol>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>Classic Mode State:
+
+Queue Log:  [0] [1] [2] [3] [4] [5] [6] [7] ...
+                          ▲     ▲
+                          │     └── cursor (next to deliver)
+                          └── committed (safe to truncate)
+
+PEL: {
+  offset=3: { consumer: &quot;c1&quot;, claimedAt: t1, deliveries: 1 }
+  offset=4: { consumer: &quot;c2&quot;, claimedAt: t2, deliveries: 2 }
+  offset=5: { consumer: &quot;c1&quot;, claimedAt: t3, deliveries: 1 }
+}
+</code></pre></div>
+<h3 id="stream">Stream</h3>
+<p>Stream queues are optimized for "replay and progress" semantics:</p>
+<ul>
+<li>Consumption is cursor-based (read position in an append-only log)</li>
+<li><strong>No PEL tracking</strong> - messages are simply read, not "claimed"</li>
+<li>Groups can auto-commit progress (default) or require explicit commits (AMQP 0.9.1)</li>
+</ul>
+<h4 id="stream-mode-delivery-flow">Stream Mode Delivery Flow</h4>
+<ol>
+<li>Consumer requests messages via <code>ClaimBatchStream</code></li>
+<li>Manager reads messages from queue log starting at cursor position</li>
+<li><strong>No PEL entry created</strong> - message is simply read</li>
+<li>Advances cursor to next position</li>
+<li>Delivers messages to consumer</li>
+<li>If <code>autoCommit: true</code>: committed offset is updated periodically</li>
+<li>If <code>autoCommit: false</code>: consumer must explicitly commit via <code>$queue/&lt;name&gt;/$commit</code></li>
+</ol>
+<div class='doc-code'><div class='doc-code-bar mono'><span>text</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code>Stream Mode State:
+
+Queue Log:  [0] [1] [2] [3] [4] [5] [6] [7] ...
+                          ▲     ▲
+                          │     └── cursor (next to read)
+                          └── committed (checkpoint)
+
+No PEL - just two offsets to track!
+</code></pre></div>
+<h4 id="why-no-pel-for-streams">Why No PEL for Streams?</h4>
+<p>Stream mode is designed for different use cases than classic work queues:</p>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Classic (PEL)</th>
+<th>Stream (No PEL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Semantics</strong></td>
+<td>Process once</td>
+<td>Read/replay many times</td>
+</tr>
+<tr>
+<td><strong>Delivery guarantee</strong></td>
+<td>At-least-once with ack</td>
+<td>At-least-once with cursor</td>
+</tr>
+<tr>
+<td><strong>Redelivery trigger</strong></td>
+<td>Visibility timeout</td>
+<td>Consumer restart/seek</td>
+</tr>
+<tr>
+<td><strong>Work stealing</strong></td>
+<td>Yes (steal from slow peers)</td>
+<td>No (each consumer independent)</td>
+</tr>
+<tr>
+<td><strong>Memory overhead</strong></td>
+<td>PEL entry per pending message</td>
+<td>Only cursor position</td>
+</tr>
+<tr>
+<td><strong>Replayability</strong></td>
+<td>No (acked = done)</td>
+<td>Yes (seek to any offset)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Classic mode</strong> answers: "Has this message been successfully processed?"</p>
+<p><strong>Stream mode</strong> answers: "Where is my read position in the log?"</p>
+<p>In stream mode, the cursor itself serves as the progress indicator. If a consumer crashes:
+- It restarts from the last committed cursor position
+- Messages between committed and actual progress are re-read
+- No per-message tracking needed - just resume from checkpoint</p>
+<p>This makes streams more efficient for high-throughput scenarios where:
+- Messages are idempotent or replayable
+- Multiple independent readers need the same data
+- You want Kafka-like log semantics</p>
+<h4 id="amqp-091-stream-queues">AMQP 0.9.1 Stream Queues</h4>
+<p>Declare a stream queue with retention settings:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>go</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-go">ch.QueueDeclare(
+    &quot;my-stream&quot;,  // name
+    true,         // durable
+    false,        // auto-delete
+    false,        // exclusive
+    false,        // no-wait
+    amqp091.Table{
+        &quot;x-queue-type&quot;:        &quot;stream&quot;,
+        &quot;x-max-age&quot;:           &quot;7D&quot;,         // retain 7 days
+        &quot;x-max-length-bytes&quot;:  1073741824,   // 1GB max
+        &quot;x-max-length&quot;:        1000000,      // 1M messages max
+    },
+)
+</code></pre></div>
+<p>Consume with cursor positioning:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>go</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-go">ch.Consume(
+    &quot;my-stream&quot;,    // queue name (not $queue/ prefix)
+    &quot;consumer-tag&quot;,
+    false,          // auto-ack
+    false,          // exclusive
+    false,          // no-local
+    false,          // no-wait
+    amqp091.Table{
+        &quot;x-consumer-group&quot;: &quot;readers&quot;,
+        &quot;x-stream-offset&quot;:  &quot;first&quot;,      // &quot;first&quot;, &quot;last&quot;, &quot;next&quot;, offset number, or &quot;timestamp=...&quot;
+        &quot;x-auto-commit&quot;:    false,        // require manual commit
+    },
+)
+</code></pre></div>
+<p>Stream offset options:
+- <em>(omitted)</em> - Resume from the last committed offset, or start from the beginning if no prior state exists (default)
+- <code>"first"</code> - Start from the beginning of the log
+- <code>"last"</code> or <code>"next"</code> - Start from the end (new messages only)
+- <code>123</code> (number) - Start from specific offset
+- <code>"offset=123"</code> - Same as above, string format
+- <code>"timestamp=1706745600000"</code> - Start from timestamp (unix millis)</p>
+<p>When <code>x-stream-offset</code> is omitted the broker uses <strong>resume semantics</strong>: if the
+consumer group already has a stored committed offset it picks up where it left
+off; otherwise it starts from the beginning of the log. This is the recommended
+default for event-sourcing and long-lived consumers that should never miss
+messages after a reconnect.</p>
+<h4 id="filtered-stream-subscriptions">Filtered Stream Subscriptions</h4>
+<p>A consumer can subscribe to a subset of messages in a stream queue by using a
+topic filter. The broker routes only matching messages to the consumer while
+sharing the same underlying log.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>go</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-go">ch.Consume(
+    &quot;$queue/events/sensors/#&quot;,  // queue name + topic filter
+    &quot;consumer-tag&quot;,
+    false, false, false, false,
+    amqp091.Table{
+        &quot;x-consumer-group&quot;: &quot;sensor-readers&quot;,
+    },
+)
+</code></pre></div>
+<p>The filter follows MQTT topic semantics (<code>+</code> single-level, <code>#</code> multi-level).
+Each filter + consumer group combination maintains an independent cursor, so
+multiple groups can track different subsets of the same stream independently.</p>
+<p>Manual commit (when <code>x-auto-commit: false</code>):</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>go</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-go">// Publish to special commit topic
+ch.Publish(&quot;&quot;, &quot;$queue/my-stream/$commit&quot;, false, false, amqp091.Publishing{
+    Headers: amqp091.Table{
+        &quot;x-group-id&quot;: &quot;readers&quot;,
+        &quot;x-offset&quot;:   int64(lastProcessedOffset),
+    },
+})
+</code></pre></div>
+<h2 id="cursors-pending-lists-and-safe-truncation">Cursors, Pending Lists, and Safe Truncation</h2>
+<p>Each consumer group tracks progress using two offsets:</p>
+<ul>
+<li><code>cursor</code>: the next offset that will be delivered (read position)</li>
+<li><code>committed</code>: the oldest offset considered safe for retention/truncation (durability floor)</li>
+</ul>
+<p>In classic mode, <code>committed</code> is driven by the minimum pending offset in the PEL.</p>
+<div class='doc-mermaid'><pre class='mermaid'>flowchart LR
+  subgraph Queue Log
+    O0((0)) --&gt; O1((1)) --&gt; O2((2)) --&gt; O3((3)) --&gt; O4((4)) --&gt; O5((5))
+  end
+  subgraph Group State classic
+    Cur[cursor = next to claim]
+    PEL[PEL = delivered, not acked]
+    Com[committed = min pending or cursor]
+  end</pre></div>
+<p>Practical intuition:</p>
+<ul>
+<li>Cursor moves forward when the group claims work.</li>
+<li>Committed moves forward when the group acks (or otherwise clears) the earliest pending work.</li>
+</ul>
+<h3 id="example-classic-group-progress">Example: Classic Group Progress</h3>
+<p>Imagine a queue log with offsets <code>0..5</code>.</p>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Cursor</th>
+<th>PEL</th>
+<th>Committed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group starts</td>
+<td>0</td>
+<td>empty</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Claims offsets 0,1</td>
+<td>2</td>
+<td>{0,1}</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Acks offset 0</td>
+<td>2</td>
+<td>{1}</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Acks offset 1</td>
+<td>2</td>
+<td>empty</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is why committed is the “safe truncation floor”: once everything below an offset is fully processed, the log can be truncated without breaking group semantics.</p>
+<h2 id="retention">Retention</h2>
+<p>Retention policies can be configured per queue:</p>
+<ul>
+<li><code>max_age</code> (time-based)</li>
+<li><code>max_length_bytes</code></li>
+<li><code>max_length_messages</code></li>
+</ul>
+<p>A background retention loop computes a <strong>safe truncation offset</strong> and truncates the queue log:</p>
+<ul>
+<li>Start from the minimum committed offset across queue-mode consumer groups.</li>
+<li>Apply retention limits (time/size/message count) to compute the oldest offset that should be kept.</li>
+<li>Truncate the log to the lowest safe offset (segment-granular in log storage).</li>
+</ul>
+<p>See <a href="../../architecture/storage/">Storage internals</a> for on-disk format and retention behavior details.</p>
+<h3 id="per-message-ttl">Per-Message TTL</h3>
+<p>In addition to queue-level retention, each message can have an individual time-to-live controlled by the <code>message_ttl</code> queue setting. When a message's TTL expires, it is silently skipped during delivery — consumers never see it.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">queues:
+  - name: &quot;tasks&quot;
+    topics: [&quot;$queue/tasks/#&quot;]
+    limits:
+      message_ttl: &quot;30m&quot;   # messages expire 30 minutes after publish
+</code></pre></div>
+<p>Key behavior:</p>
+<ul>
+<li>The expiry timestamp is computed at publish time (<code>created_at + message_ttl</code>) and persisted with the message.</li>
+<li>Both classic (queue-mode) and stream consumers skip expired messages. In queue mode, expired messages never enter the pending entry list.</li>
+<li>Setting <code>message_ttl</code> to <code>0</code> disables per-message expiry. Messages then live until queue-level retention truncates them.</li>
+<li>Per-message TTL and queue-level retention are complementary. TTL prevents delivery of stale individual messages; retention reclaims storage by truncating the head of the log in bulk.</li>
+</ul>
+<h2 id="clustering-and-replication-notes">Clustering and Replication Notes</h2>
+<p>In clustered deployments, queue behavior depends on <code>cluster.raft.*</code>:</p>
+<ul>
+<li><code>write_policy</code> controls how followers handle incoming queue publishes.</li>
+<li><code>distribution_mode</code> controls whether deliveries are routed (<code>forward</code>) or logs are replicated (<code>replicate</code>).</li>
+</ul>
+<h3 id="enabling-replication-per-queue">Enabling replication per queue</h3>
+<p>Replication is configured per queue under <code>queues[].replication</code>.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">queues:
+  - name: &quot;orders&quot;
+    topics: [&quot;$queue/orders/#&quot;]
+    type: &quot;classic&quot;
+
+    replication:
+      enabled: true
+      group: &quot;default&quot;          # optional (empty = default)
+      mode: &quot;sync&quot;              # sync or async
+      ack_timeout: &quot;5s&quot;         # applies to sync mode
+      replication_factor: 3
+      min_in_sync_replicas: 2
+</code></pre></div>
+<p>Behavior summary:</p>
+<ul>
+<li>With replication enabled, appends and consumer-group mutations are leader-owned and replicated.</li>
+<li>With <code>write_policy=forward</code>, clients may publish to any node and followers forward to the leader.</li>
+<li>With <code>mode=sync</code>, publish latency increases because the leader waits for commit (bounded by <code>ack_timeout</code>).</li>
+</ul>
+<h3 id="raft-groups-sharding">Raft groups (sharding)</h3>
+<p><code>replication.group</code> lets you assign a queue to a specific Raft replication group (a shard).</p>
+<p>Use groups to isolate hot queues or to spread leadership across nodes. Keep the number of groups modest: each group is a Raft instance with background overhead.</p>
+<p>See <a href="../../architecture/raft-groups/">Queue Replication Groups (Raft)</a> for the model and tradeoffs.</p>
+<p>See <a href="../../configuration/clustering/">Cluster configuration</a> and <a href="../../architecture/clustering/">Clustering internals</a> for the full picture.</p>
+<h2 id="dlq-status">DLQ Status</h2>
+<p>DLQ support is partial: the main delivery path does not automatically move rejected or expired messages into a DLQ yet. <code>Reject</code> currently removes the message from the pending list without pushing it to a DLQ.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Queues are configured under <code>queues</code> in the main config file:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">queue_manager:
+  auto_commit_interval: &quot;5s&quot;
+
+queues:
+  - name: &quot;orders&quot;
+    topics: [&quot;$queue/orders/#&quot;]
+    type: &quot;classic&quot;               # classic or stream
+    primary_group: &quot;&quot;             # optional for stream status
+
+    replication:
+      enabled: false
+      group: &quot;&quot;
+      mode: &quot;sync&quot;
+      ack_timeout: &quot;5s&quot;
+      replication_factor: 3
+      min_in_sync_replicas: 2
+
+    limits:
+      max_message_size: 10485760
+      max_depth: 100000
+      message_ttl: &quot;168h&quot;
+
+    retry:
+      max_retries: 10
+      initial_backoff: &quot;5s&quot;
+      max_backoff: &quot;5m&quot;
+      multiplier: 2.0
+
+    dlq:
+      enabled: true
+      topic: &quot;&quot;                    # optional override
+
+    retention:
+      max_age: &quot;168h&quot;
+      max_length_bytes: 0
+      max_length_messages: 0
+</code></pre></div>
+        </article>
+        <nav class='doc-pager' aria-label='Documentation pagination'><a class='doc-pager-link' href='../../messaging/consuming-messages/'><span class='mono'>← PREVIOUS</span><strong>Consuming Messages</strong></a><a class='doc-pager-link is-next' href='../../messaging/consumer-groups/'><span class='mono'>NEXT →</span><strong>Consumer Groups</strong></a></nav>
+      </main>
+
+      <aside class='doc-toc' aria-label='On this page'><div class='doc-toc-title mono'>ON THIS PAGE</div><nav><a class='doc-toc-link' href='#overview'>Overview</a><a class='doc-toc-link' href='#do-mqtt-producers-need-queue'>Do MQTT Producers Need $queue/?</a><a class='doc-toc-link' href='#architecture'>Architecture</a><a class='doc-toc-link' href='#queue-name-topic-and-routing-key'>Queue Name, Topic, and Routing Key</a><a class='doc-toc-link' href='#wildcard-patterns-and-routing-key-filtering'>Wildcard Patterns and Routing Key Filtering</a><a class='doc-toc-link is-sub' href='#example-1-simple-queue'>Example 1: Simple Queue</a><a class='doc-toc-link is-sub' href='#example-2-single-level-routing-key'>Example 2: Single-Level Routing Key</a><a class='doc-toc-link is-sub' href='#example-3-multi-level-wildcard'>Example 3: Multi-Level Wildcard</a><a class='doc-toc-link is-sub' href='#example-4-single-level-wildcard'>Example 4: Single-Level Wildcard</a><a class='doc-toc-link is-sub' href='#example-5-multiple-consumer-groups-with-different-filters'>Example 5: Multiple Consumer Groups with Different Filters</a><a class='doc-toc-link is-sub' href='#key-points'>Key Points</a><a class='doc-toc-link' href='#routing-model-how-messages-find-queues'>Routing Model (How Messages Find Queues)</a><a class='doc-toc-link' href='#capturing-ordinary-topics'>Capturing Ordinary Topics</a><a class='doc-toc-link is-sub' href='#when-capture-fails'>When capture fails</a><a class='doc-toc-link is-sub' href='#delivery-address-of-a-captured-message'>Delivery address of a captured message</a><a class='doc-toc-link' href='#walkthrough-queue-message-lifecycle'>Walkthrough: Queue Message Lifecycle</a><a class='doc-toc-link' href='#queue-addressing'>Queue Addressing</a><a class='doc-toc-link is-sub' href='#mqtt'>MQTT</a><a class='doc-toc-link is-sub' href='#amqp-091'>AMQP 0.9.1</a><a class='doc-toc-link' href='#consumer-groups'>Consumer Groups</a><a class='doc-toc-link is-sub' href='#mqtt-v5-example'>MQTT v5 Example</a><a class='doc-toc-link is-sub' href='#amqp-091-example-go'>AMQP 0.9.1 Example (Go)</a><a class='doc-toc-link' href='#message-properties'>Message Properties</a><a class='doc-toc-link' href='#acknowledgments'>Acknowledgments</a><a class='doc-toc-link is-sub' href='#mqtt_1'>MQTT</a><a class='doc-toc-link is-sub' href='#amqp-10'>AMQP 1.0</a><a class='doc-toc-link is-sub' href='#amqp-091_1'>AMQP 0.9.1</a><a class='doc-toc-link' href='#queue-types'>Queue Types</a><a class='doc-toc-link is-sub' href='#classic-work-queue'>Classic (Work Queue)</a><a class='doc-toc-link is-sub' href='#stream'>Stream</a><a class='doc-toc-link' href='#cursors-pending-lists-and-safe-truncation'>Cursors, Pending Lists, and Safe Truncation</a><a class='doc-toc-link is-sub' href='#example-classic-group-progress'>Example: Classic Group Progress</a><a class='doc-toc-link' href='#retention'>Retention</a><a class='doc-toc-link is-sub' href='#per-message-ttl'>Per-Message TTL</a><a class='doc-toc-link' href='#clustering-and-replication-notes'>Clustering and Replication Notes</a><a class='doc-toc-link is-sub' href='#enabling-replication-per-queue'>Enabling replication per queue</a><a class='doc-toc-link is-sub' href='#raft-groups-sharding'>Raft groups (sharding)</a><a class='doc-toc-link' href='#dlq-status'>DLQ Status</a><a class='doc-toc-link' href='#configuration'>Configuration</a></nav></aside>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-top">
+        <a class="brand" href="../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39" /></a
+        ><span>Keep everything in motion.</span
+        ><a href="https://www.absmach.eu">By Abstract Machines</a>
+      </div>
+      <div class="container footer-bottom">
+        <span>Open source under Apache 2.0.</span>
+        <div>
+          <a href="../../../">Overview</a
+          ><a href="../../../capabilities/">Capabilities</a
+          ><a href="../../../security/">Security</a
+          ><a href="../../../about/">About</a
+          ><a href="../../" aria-current="page">Docs</a
+          ><a href="https://github.com/absmach/fluxmq/blob/main/LICENSE">License</a
+          ><a href="https://github.com/absmach/fluxmq">GitHub</a>
+        </div>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

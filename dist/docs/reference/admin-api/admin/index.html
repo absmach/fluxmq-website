@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#385fd0" />
+    <title>Admin — FluxMQ Docs</title>
+    <meta name="description" content="Broker statistics, cluster topology, and combined overview" />
+    <link rel="icon" type="image/svg+xml" href="../../../../assets/fluxmq-favicon.svg" />
+    <link rel="preload" href="../../../../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../../styles.css" />
+    <script>(function(){try{var t=localStorage.getItem("fluxmq-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+    <script src="../../../../app.js" defer></script>
+    <script src="../../../../docs-ui.js" defer></script>
+    
+  </head>
+  <body class="docs-body" data-docs-root="../../../">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="../../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="../../../../">Overview</a
+          ><a href="../../../../capabilities/">Capabilities</a
+          ><a href="../../../../security/">Security</a
+          ><a href="../../../../about/">About</a
+          ><a href="../../../" aria-current="page">Docs</a>
+          <a class="github-link" href="https://github.com/absmach/fluxmq"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+          </button>
+          <a class="button button-small" href="../../../../#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="doc-mobile-bar">
+      <div class="container doc-mobile-inner">
+        <button type="button" class="doc-sidebar-toggle" id="doc-sidebar-toggle" aria-expanded="false" aria-controls="doc-sidebar">
+          <span>☰</span> Docs menu
+        </button>
+        <span class="mono doc-mobile-crumb">Admin API</span>
+      </div>
+    </div>
+
+    <div class="container doc-shell">
+      <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+        <div class="doc-search-wrap">
+          <label class="sr-only" for="doc-search-input">Search documentation</label>
+          <input
+            type="search"
+            id="doc-search-input"
+            class="doc-search-input"
+            placeholder="Search docs…  (/)"
+            autocomplete="off"
+          />
+          <div id="doc-search-results" class="doc-search-results" hidden></div>
+        </div>
+        <nav class="doc-nav"><a class='doc-nav-link' href='../../../'>Introduction</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Getting Started</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../getting-started/quick-start-docker/'>Quick Start (Docker)</a>
+<a class='doc-nav-link' href='../../../getting-started/first-message/'>First Message</a>
+<a class='doc-nav-link' href='../../../getting-started/first-durable-queue/'>First Durable Queue</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Concepts</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../concepts/broker/'>Broker</a>
+<a class='doc-nav-link' href='../../../concepts/topics/'>Topics</a>
+<a class='doc-nav-link' href='../../../concepts/queues/'>Queue Types</a>
+<a class='doc-nav-link' href='../../../concepts/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../../concepts/shared-subscriptions/'>Shared Subscriptions</a>
+<a class='doc-nav-link' href='../../../concepts/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../../concepts/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Architecture</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../architecture/overview/'>Overview</a>
+<a class='doc-nav-link' href='../../../architecture/routing/'>Routing</a>
+<a class='doc-nav-link' href='../../../architecture/hooks/'>Blocking Hooks</a>
+<a class='doc-nav-link' href='../../../architecture/webhooks/'>Webhook System</a>
+<a class='doc-nav-link' href='../../../architecture/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../../architecture/raft-groups/'>Queue Replication Groups (Raft)</a>
+<a class='doc-nav-link' href='../../../architecture/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Messaging</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../messaging/publishing-messages/'>Publishing Messages</a>
+<a class='doc-nav-link' href='../../../messaging/consuming-messages/'>Consuming Messages</a>
+<a class='doc-nav-link' href='../../../messaging/durable-queues/'>Durable Queues</a>
+<a class='doc-nav-link' href='../../../messaging/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../../messaging/example/'>Example</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Configuration</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../configuration/server/'>Server</a>
+<a class='doc-nav-link' href='../../../configuration/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../../configuration/clustering/'>Clustering</a>
+<a class='doc-nav-link' href='../../../configuration/security/'>Security</a>
+<a class='doc-nav-link' href='../../../configuration/hot-reload/'>Hot Reload</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Clients</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../clients/mqtt/'>MQTT</a>
+<a class='doc-nav-link' href='../../../clients/http/'>HTTP</a>
+<a class='doc-nav-link' href='../../../clients/go-client/'>Go Client</a>
+<a class='doc-nav-link' href='../../../clients/websocket/'>WebSocket</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Deployment</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../deployment/running-cluster/'>Running Cluster</a>
+<a class='doc-nav-link' href='../../../deployment/running-in-production/'>Running in Production</a>
+<a class='doc-nav-link' href='../../../deployment/internal-amqp-local-principals/'>Internal AMQP Local Principals</a>
+<a class='doc-nav-link' href='../../../deployment/health-readiness/'>Health &amp; Readiness</a>
+<a class='doc-nav-link' href='../../../deployment/performance-tuning/'>Performance Tuning</a></div></div>
+<a class='doc-nav-link' href='../../../comparison/'>Comparison</a>
+<a class='doc-nav-link' href='../../../roadmap/'>Development Roadmap</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Reference</div><div class='doc-nav-children'><div class='doc-nav-group'><div class='doc-nav-heading mono'>Admin API</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../../reference/admin-api/admin/' aria-current="page">Admin</a>
+<a class='doc-nav-link' href='../../../reference/admin-api/sessions/'>Sessions</a>
+<a class='doc-nav-link' href='../../../reference/admin-api/subscriptions/'>Subscriptions</a>
+<a class='doc-nav-link' href='../../../reference/admin-api/health/'>Health</a></div></div>
+<a class='doc-nav-link' href='../../../reference/configuration-reference/'>Configuration Reference</a>
+<a class='doc-nav-link' href='../../../reference/queue-service/'>Queue Service API</a>
+<a class='doc-nav-link' href='../../../reference/cli-reference/'>CLI Reference</a>
+<a class='doc-nav-link' href='../../../reference/protocol-reference/'>Protocol Reference</a></div></div></nav>
+      </aside>
+
+      <main id="main" class="doc-main">
+        <header class="doc-header">
+          <div class="eyebrow">ADMIN API</div>
+          <h1>Admin</h1>
+          <p class="doc-lead">Broker statistics, cluster topology, and combined overview</p>
+        </header>
+        <article class="doc-prose">
+          <section class='api-endpoint' aria-labelledby='broker-statistics'><div class='api-head'><span class='api-method mono'>GET</span><code class='api-path'>/api/v1/stats</code></div><h2 id='broker-statistics'>Broker statistics</h2><p>Returns all broker counters in one call. Every field is an atomic load —
+zero allocation, zero contention. Raw cumulative counters are exposed;
+clients compute rates by polling.</p><div class='doc-code'><div class='doc-code-bar mono'><span>bash</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class='language-bash'>curl -s http://localhost:8082/api/v1/stats</code></pre></div><h4 class='api-subhead mono'>RESPONSES</h4><div class='api-resp'><span class='api-status mono is-ok'>200</span><span>Current broker statistics</span></div><div class='doc-code'><div class='doc-code-bar mono'><span>json · 200 response schema</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class='language-json'>{
+  &quot;uptime_seconds&quot;: 86400.5,
+  &quot;connections&quot;: {
+    &quot;current&quot;: 342,
+    &quot;total&quot;: 15000,
+    &quot;disconnections&quot;: 14658
+  },
+  &quot;messages&quot;: {
+    &quot;received&quot;: 1250000,
+    &quot;sent&quot;: 980000
+  },
+  &quot;bytes&quot;: {
+    &quot;received&quot;: 524288000,
+    &quot;sent&quot;: 412000000
+  },
+  &quot;errors&quot;: {
+    &quot;protocol&quot;: 12
+  },
+  &quot;by_protocol&quot;: {
+    &quot;mqtt&quot;: {
+      &quot;connections&quot;: {
+        &quot;current&quot;: 342,
+        &quot;total&quot;: 15000,
+        &quot;disconnections&quot;: 14658
+      },
+      &quot;messages&quot;: {
+        &quot;received&quot;: 1100000,
+        &quot;sent&quot;: 850000,
+        &quot;publish_received&quot;: 1000000,
+        &quot;publish_sent&quot;: 800000
+      },
+      &quot;bytes&quot;: {
+        &quot;received&quot;: 524288000,
+        &quot;sent&quot;: 412000000
+      },
+      &quot;subscriptions&quot;: {
+        &quot;active&quot;: 1200,
+        &quot;retained_messages&quot;: 45
+      },
+      &quot;errors&quot;: {
+        &quot;protocol&quot;: 12,
+        &quot;auth&quot;: 5,
+        &quot;authz&quot;: 3,
+        &quot;packet&quot;: 8
+      }
+    },
+    &quot;amqp&quot;: {
+      &quot;connections&quot;: {
+        &quot;current&quot;: 342,
+        &quot;total&quot;: 15000,
+        &quot;disconnections&quot;: 14658
+      },
+      &quot;messages&quot;: {
+        &quot;received&quot;: 1250000,
+        &quot;sent&quot;: 980000
+      },
+      &quot;bytes&quot;: {
+        &quot;received&quot;: 524288000,
+        &quot;sent&quot;: 412000000
+      },
+      &quot;channels&quot;: 42,
+      &quot;consumers&quot;: 15,
+      &quot;errors&quot;: {
+        &quot;protocol&quot;: 12
+      },
+      &quot;local_principals&quot;: {
+        &quot;active_connections&quot;: 0,
+        &quot;publish_timeouts&quot;: 0,
+        &quot;publish_rejections&quot;: 0,
+        &quot;authentication&quot;: {
+          &quot;success&quot;: {},
+          &quot;failure&quot;: {}
+        },
+        &quot;authorization&quot;: {
+          &quot;publish_denied&quot;: {},
+          &quot;subscribe_denied&quot;: {},
+          &quot;operation_denied&quot;: {}
+        },
+        &quot;reloads&quot;: {
+          &quot;success&quot;: {},
+          &quot;failure&quot;: {},
+          &quot;forced_disconnects&quot;: {}
+        }
+      }
+    }
+  },
+  &quot;queues&quot;: {
+    &quot;capture_failures&quot;: 0,
+    &quot;capture_dropped&quot;: 0,
+    &quot;claims&quot;: {
+      &quot;attempts&quot;: 0,
+      &quot;successes&quot;: 0,
+      &quot;failures&quot;: 0
+    },
+    &quot;steals&quot;: {
+      &quot;attempts&quot;: 0,
+      &quot;successes&quot;: 0,
+      &quot;failures&quot;: 0
+    },
+    &quot;acknowledgments&quot;: {
+      &quot;ack&quot;: 0,
+      &quot;nack&quot;: 0,
+      &quot;reject&quot;: 0,
+      &quot;dlq&quot;: 0
+    },
+    &quot;pending&quot;: {
+      &quot;current&quot;: 0,
+      &quot;high_water&quot;: 0
+    }
+  }
+}</code></pre></div><div class='api-resp'><span class='api-status mono is-err'>405</span><span>Method not allowed (non-GET request)</span></div><div class='api-resp'><span class='api-status mono is-err'>503</span><span>Broker not available</span></div></section>
+<section class='api-endpoint' aria-labelledby='cluster-topology'><div class='api-head'><span class='api-method mono'>GET</span><code class='api-path'>/api/v1/cluster</code></div><h2 id='cluster-topology'>Cluster topology</h2><p>Returns cluster topology and per-node health. In single-node mode
+(no cluster configured), returns <code>cluster_mode: false</code> with
+<code>node_id: "single-node"</code>.</p><div class='doc-code'><div class='doc-code-bar mono'><span>bash</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class='language-bash'>curl -s http://localhost:8082/api/v1/cluster</code></pre></div><h4 class='api-subhead mono'>RESPONSES</h4><div class='api-resp'><span class='api-status mono is-ok'>200</span><span>Cluster topology and node health</span></div><div class='doc-code'><div class='doc-code-bar mono'><span>json · 200 response schema</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class='language-json'>{
+  &quot;node_id&quot;: &quot;node-1&quot;,
+  &quot;cluster_mode&quot;: true,
+  &quot;is_leader&quot;: true,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;node-1&quot;,
+      &quot;address&quot;: &quot;10.0.0.1:7946&quot;,
+      &quot;healthy&quot;: true,
+      &quot;leader&quot;: true,
+      &quot;uptime_seconds&quot;: 86400.5,
+      &quot;version&quot;: &quot;v1.0.0&quot;
+    }
+  ]
+}</code></pre></div><div class='api-resp'><span class='api-status mono is-err'>405</span><span>Method not allowed</span></div><div class='api-resp'><span class='api-status mono is-err'>503</span><span>Broker not available</span></div></section>
+<section class='api-endpoint' aria-labelledby='dashboard-overview'><div class='api-head'><span class='api-method mono'>GET</span><code class='api-path'>/api/v1/overview</code></div><h2 id='dashboard-overview'>Dashboard overview</h2><p>Combined endpoint for dashboard landing pages — avoids multiple
+round trips. Composes stats, cluster topology, and combined MQTT +
+AMQP 0.9.1 session counts into a single response.</p><div class='doc-code'><div class='doc-code-bar mono'><span>bash</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class='language-bash'>curl -s http://localhost:8082/api/v1/overview</code></pre></div><h4 class='api-subhead mono'>RESPONSES</h4><div class='api-resp'><span class='api-status mono is-ok'>200</span><span>Combined broker overview</span></div><div class='doc-code'><div class='doc-code-bar mono'><span>json · 200 response schema</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class='language-json'>{
+  &quot;node_id&quot;: &quot;node-1&quot;,
+  &quot;cluster_mode&quot;: true,
+  &quot;is_leader&quot;: true,
+  &quot;uptime_seconds&quot;: 86400.5,
+  &quot;sessions&quot;: {
+    &quot;connected&quot;: 342,
+    &quot;total&quot;: 500
+  },
+  &quot;stats&quot;: {
+    &quot;uptime_seconds&quot;: 86400.5,
+    &quot;connections&quot;: {
+      &quot;current&quot;: 342,
+      &quot;total&quot;: 15000,
+      &quot;disconnections&quot;: 14658
+    },
+    &quot;messages&quot;: {
+      &quot;received&quot;: 1250000,
+      &quot;sent&quot;: 980000
+    },
+    &quot;bytes&quot;: {
+      &quot;received&quot;: 524288000,
+      &quot;sent&quot;: 412000000
+    },
+    &quot;errors&quot;: {
+      &quot;protocol&quot;: 12
+    },
+    &quot;by_protocol&quot;: {
+      &quot;mqtt&quot;: {
+        &quot;connections&quot;: {
+          &quot;current&quot;: {},
+          &quot;total&quot;: {},
+          &quot;disconnections&quot;: {}
+        },
+        &quot;messages&quot;: {
+          &quot;received&quot;: {},
+          &quot;sent&quot;: {},
+          &quot;publish_received&quot;: {},
+          &quot;publish_sent&quot;: {}
+        },
+        &quot;bytes&quot;: {
+          &quot;received&quot;: {},
+          &quot;sent&quot;: {}
+        },
+        &quot;subscriptions&quot;: {
+          &quot;active&quot;: {},
+          &quot;retained_messages&quot;: {}
+        },
+        &quot;errors&quot;: {
+          &quot;protocol&quot;: {},
+          &quot;auth&quot;: {},
+          &quot;authz&quot;: {},
+          &quot;packet&quot;: {}
+        }
+      },
+      &quot;amqp&quot;: {
+        &quot;connections&quot;: {
+          &quot;current&quot;: {},
+          &quot;total&quot;: {},
+          &quot;disconnections&quot;: {}
+        },
+        &quot;messages&quot;: {
+          &quot;received&quot;: {},
+          &quot;sent&quot;: {}
+        },
+        &quot;bytes&quot;: {
+          &quot;received&quot;: {},
+          &quot;sent&quot;: {}
+        },
+        &quot;channels&quot;: 42,
+        &quot;consumers&quot;: 15,
+        &quot;errors&quot;: {
+          &quot;protocol&quot;: {}
+        },
+        &quot;local_principals&quot;: {
+          &quot;active_connections&quot;: {},
+          &quot;publish_timeouts&quot;: {},
+          &quot;publish_rejections&quot;: {},
+          &quot;authentication&quot;: {},
+          &quot;authorization&quot;: {},
+          &quot;reloads&quot;: {}
+        }
+      }
+    },
+    &quot;queues&quot;: {
+      &quot;capture_failures&quot;: 0,
+      &quot;capture_dropped&quot;: 0,
+      &quot;claims&quot;: {
+        &quot;attempts&quot;: 0,
+        &quot;successes&quot;: 0,
+        &quot;failures&quot;: 0
+      },
+      &quot;steals&quot;: {
+        &quot;attempts&quot;: 0,
+        &quot;successes&quot;: 0,
+        &quot;failures&quot;: 0
+      },
+      &quot;acknowledgments&quot;: {
+        &quot;ack&quot;: 0,
+        &quot;nack&quot;: 0,
+        &quot;reject&quot;: 0,
+        &quot;dlq&quot;: 0
+      },
+      &quot;pending&quot;: {
+        &quot;current&quot;: 0,
+        &quot;high_water&quot;: 0
+      }
+    }
+  },
+  &quot;cluster&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;node-1&quot;,
+        &quot;address&quot;: &quot;10.0.0.1:7946&quot;,
+        &quot;healthy&quot;: true,
+        &quot;leader&quot;: true,
+        &quot;uptime_seconds&quot;: 86400.5,
+        &quot;version&quot;: &quot;v1.0.0&quot;
+      }
+    ]
+  }
+}</code></pre></div><div class='api-resp'><span class='api-status mono is-err'>405</span><span>Method not allowed</span></div><div class='api-resp'><span class='api-status mono is-err'>503</span><span>Broker not available</span></div></section>
+        </article>
+        <nav class='doc-pager' aria-label='Documentation pagination'><a class='doc-pager-link' href='../../../roadmap/'><span class='mono'>← PREVIOUS</span><strong>Development Roadmap</strong></a><a class='doc-pager-link is-next' href='../../../reference/admin-api/sessions/'><span class='mono'>NEXT →</span><strong>Sessions</strong></a></nav>
+      </main>
+
+      <aside class='doc-toc' aria-label='On this page'><div class='doc-toc-title mono'>ON THIS PAGE</div><nav><a class='doc-toc-link' href='#broker-statistics'>Broker statistics</a><a class='doc-toc-link' href='#cluster-topology'>Cluster topology</a><a class='doc-toc-link' href='#dashboard-overview'>Dashboard overview</a></nav></aside>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-top">
+        <a class="brand" href="../../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39" /></a
+        ><span>Keep everything in motion.</span
+        ><a href="https://www.absmach.eu">By Abstract Machines</a>
+      </div>
+      <div class="container footer-bottom">
+        <span>Open source under Apache 2.0.</span>
+        <div>
+          <a href="../../../../">Overview</a
+          ><a href="../../../../capabilities/">Capabilities</a
+          ><a href="../../../../security/">Security</a
+          ><a href="../../../../about/">About</a
+          ><a href="../../../" aria-current="page">Docs</a
+          ><a href="https://github.com/absmach/fluxmq/blob/main/LICENSE">License</a
+          ><a href="https://github.com/absmach/fluxmq">GitHub</a>
+        </div>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

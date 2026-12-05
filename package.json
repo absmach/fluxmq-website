@@ -1,0 +1,16 @@
+{
+  "name": "fluxmq-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Product website and documentation portal for FluxMQ — the cloud-native multi-protocol message broker by Abstract Machines.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/absmach/fluxmq-website.git"
+  },
+  "scripts": {
+    "dev": "python3 -m http.server 4185 --bind 127.0.0.1 --directory dist",
+    "build:docs": "python3 scripts/build_docs.py",
+    "check": "node --check dist/app.js && node --check dist/docs-ui.js"
+  }
+}

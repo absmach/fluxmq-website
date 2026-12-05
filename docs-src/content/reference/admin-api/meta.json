@@ -1,0 +1,4 @@
+{
+  "title": "Admin API",
+  "pages": ["admin", "sessions", "subscriptions", "health"]
+}

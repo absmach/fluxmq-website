@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#385fd0" />
+    <title>Capabilities — FluxMQ</title>
+    <meta
+      name="description"
+      content="Three-layer storage (BadgerDB, append-only queue logs, embedded etcd), MQTT QoS 0/1/2, cluster-wide shared subscriptions, Raft queue replication groups, and Kubernetes-native clustering."
+    />
+    <meta property="og:title" content="Capabilities — FluxMQ" />
+    <meta
+      property="og:description"
+      content="Storage architecture, QoS 0/1/2, cluster-wide shared subscriptions, Raft queue replication, and cloud-native scale in one Go binary."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="../assets/fluxmq-favicon.svg" />
+    <link
+      rel="preload"
+      href="../assets/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>(function(){try{var t=localStorage.getItem("fluxmq-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+    <script src="../app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="../">Overview</a
+          ><a href="./" aria-current="page">Capabilities</a
+          ><a href="../security/">Security</a
+          ><a href="../about/">About</a
+          ><a href="../docs/">Docs</a>
+          <a class="github-link" href="https://github.com/absmach/fluxmq"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+          </button>
+          <a class="button button-small" href="../#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="about-hero" aria-labelledby="page-title">
+        <div class="container">
+          <div class="eyebrow">
+            <span class="mini-mark">#</span> CAPABILITIES &amp; SCALE
+          </div>
+          <h1 id="page-title">
+            Millions of connections.<br />One <em>Go binary.</em>
+          </h1>
+          <p class="about-lead">
+            Full MQTT QoS 0/1/2, cluster-wide shared subscriptions, a
+            three-layer embedded storage engine, Raft queue replication groups,
+            and Kubernetes-native clustering — all compiled into a single
+            dependency-free binary.
+          </p>
+        </div>
+      </section>
+
+      <section class="operations container section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MESSAGING SEMANTICS</div>
+            <h2>Built for every<br />delivery guarantee.</h2>
+          </div>
+          <p>
+            From fire-and-forget telemetry to exactly-once MQTT handshakes,
+            cluster-wide worker pools, and durable replayable logs.
+          </p>
+        </div>
+        <div class="cap-split">
+          <div class="cap-card">
+            <div class="cap-card-head">
+              <span class="feature-tag">01 / QUALITY OF SERVICE</span>
+              <span class="sec-pill">QoS 0 · 1 · 2</span>
+            </div>
+            <h3>Full MQTT QoS &amp; AMQP confirms.</h3>
+            <p>
+              Choose the exact reliability trade-off per publish and
+              subscription — from zero-overhead fire-and-forget to strict
+              four-way exactly-once handshakes and persistent publisher
+              confirms.
+            </p>
+            <div class="qos-list">
+              <div class="qos-row">
+                <strong class="mono">QoS 0</strong>
+                <span>At-most-once delivery for high-frequency live telemetry.</span>
+              </div>
+              <div class="qos-row">
+                <strong class="mono">QoS 1</strong>
+                <span>At-least-once with inflight tracking and configurable retry intervals.</span>
+              </div>
+              <div class="qos-row">
+                <strong class="mono">QoS 2</strong>
+                <span>Exactly-once four-step handshake (PUBLISH / PUBREC / PUBREL / PUBCOMP).</span>
+              </div>
+              <div class="qos-row">
+                <strong class="mono">AMQP</strong>
+                <span>Publisher confirms, consumer prefetch, ack / nack / reject, and DLQ routing.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-card-head">
+              <span class="feature-tag">02 / SHARED SUBSCRIPTIONS</span>
+              <span class="sec-pill">$share/&lt;group&gt;/&lt;filter&gt;</span>
+            </div>
+            <h3>Zero-coordination cluster load balancing.</h3>
+            <p>
+              Spread any MQTT 3.1.1 or 5.0 topic across a pool of subscribers
+              spanning the whole cluster. Each message goes to exactly one
+              member — with no consensus round-trip in the publish path and
+              zero duplicate delivery.
+            </p>
+            <div class="share-diagram" aria-hidden="true">
+              <div class="share-pub mono">
+                PUBLISH <span>sensors/zone-1/temp</span>
+              </div>
+              <div class="share-arrow mono">↓ $share/workers/sensors/#</div>
+              <div class="share-workers">
+                <div class="share-worker">
+                  <strong class="mono">worker-1</strong>
+                  <span class="mono">fluxmq-0 · msg #1</span>
+                </div>
+                <div class="share-worker is-turn">
+                  <strong class="mono">worker-2</strong>
+                  <span class="mono">fluxmq-1 · msg #2</span>
+                </div>
+                <div class="share-worker">
+                  <strong class="mono">worker-3</strong>
+                  <span class="mono">fluxmq-2 · msg #3</span>
+                </div>
+              </div>
+            </div>
+            <p class="cap-footnote">
+              Includes persistent sessions, offline message queues, retained
+              messages, and Last Will &amp; Testament (LWT).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="storage-band">
+        <div class="container section">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">THREE-LAYER STORAGE ENGINE</div>
+              <h2>Embedded persistence.<br />Zero external databases.</h2>
+            </div>
+            <p>
+              FluxMQ cleanly separates broker session state, append-only queue
+              logs, and cluster consensus metadata inside the same Go binary.
+            </p>
+          </div>
+          <div class="storage-grid">
+            <article class="storage-card">
+              <div class="storage-art storage-art-kv" aria-hidden="true">
+                <div class="storage-art-head mono">
+                  <span>BADGERDB · LSM</span>
+                  <span class="storage-badge">LOCAL STATE</span>
+                </div>
+                <div class="kv-rows mono">
+                  <div class="kv-row">
+                    <b>sess:gw-01</b><span>inflight=4 · qos=1</span>
+                  </div>
+                  <div class="kv-row">
+                    <b>ret:grid/v1</b><span>230.4V · retained</span>
+                  </div>
+                  <div class="kv-row">
+                    <b>lwt:edge-9</b><span>will · offline=12</span>
+                  </div>
+                </div>
+              </div>
+              <div class="storage-body">
+                <div class="storage-top">
+                  <span class="feature-tag">LAYER 01 · BROKER STATE</span>
+                  <span class="sec-pill">BadgerDB / Memory</span>
+                </div>
+                <h3>Sessions, retained &amp; wills.</h3>
+                <p>
+                  Stores persistent sessions, topic subscriptions, retained
+                  snapshots, Last Will (LWT) payloads, and offline queues with
+                  zero external DB setup.
+                </p>
+                <ul class="storage-specs mono">
+                  <li>Crash-safe embedded BadgerDB LSM store</li>
+                  <li>Optional in-memory mode for edge nodes</li>
+                  <li>Bounded offline queues &amp; session expiry</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="storage-card is-featured">
+              <div class="storage-art storage-art-log" aria-hidden="true">
+                <div class="storage-art-head mono">
+                  <span>LOGSTORAGE · SEGMENTS</span>
+                  <span class="storage-badge is-dark">APPEND-ONLY</span>
+                </div>
+                <div class="log-cells mono">
+                  <span>#101</span>
+                  <span>#102</span>
+                  <span>#103</span>
+                  <span class="is-head">#104</span>
+                  <span class="is-next">+</span>
+                </div>
+                <div class="log-meta mono">
+                  <span>cursor: #102</span>
+                  <span>durability: fsync</span>
+                </div>
+              </div>
+              <div class="storage-body">
+                <div class="storage-top">
+                  <span class="feature-tag">LAYER 02 · QUEUE LOGS</span>
+                  <span class="sec-pill">Append-only Log</span>
+                </div>
+                <h3>Durable queues &amp; event streams.</h3>
+                <p>
+                  Dedicated append-only logs powering work queues, consumer
+                  cursors, pending-entry lists (PEL), dead-letter queues, and
+                  time/offset replay.
+                </p>
+                <ul class="storage-specs mono">
+                  <li>Configurable fsync or buffered ACK durability</li>
+                  <li>Retention by age (TTL), byte size, or count</li>
+                  <li>Per-queue retry backoff &amp; DLQ routing</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="storage-card">
+              <div class="storage-art storage-art-raft" aria-hidden="true">
+                <div class="storage-art-head mono">
+                  <span>ETCD + RAFT SHARDS</span>
+                  <span class="storage-badge">REPLICATED</span>
+                </div>
+                <div class="raft-groups mono">
+                  <div class="raft-row">
+                    <b>group-default</b>
+                    <div class="raft-peers">
+                      <i class="is-lead">L</i><i>F</i><i>F</i>
+                    </div>
+                  </div>
+                  <div class="raft-row">
+                    <b>group-orders</b>
+                    <div class="raft-peers">
+                      <i>F</i><i class="is-lead">L</i><i>F</i>
+                    </div>
+                  </div>
+                  <div class="raft-row">
+                    <b>etcd-index</b>
+                    <span class="raft-tag">ownership · routes</span>
+                  </div>
+                </div>
+              </div>
+              <div class="storage-body">
+                <div class="storage-top">
+                  <span class="feature-tag">LAYER 03 · CONSENSUS</span>
+                  <span class="sec-pill">etcd + Raft</span>
+                </div>
+                <h3>Cluster metadata &amp; replicated queues.</h3>
+                <p>
+                  Embedded etcd tracks session ownership and routing across
+                  nodes, while per-queue Raft groups shard hot queues across
+                  independent leaders.
+                </p>
+                <ul class="storage-specs mono">
+                  <li>No external ZooKeeper or standalone etcd</li>
+                  <li>Per-queue Raft shards isolate hot workloads</li>
+                  <li>Forward or local-replica delivery modes</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="operations container section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">CLOUD-NATIVE OPERATIONS</div>
+            <h2>Built for Kubernetes.<br />Ready for production.</h2>
+          </div>
+          <p>
+            Run a single static binary on an edge gateway or scale across
+            Kubernetes StatefulSets with full observability and live reload.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-meta">
+              <div class="feature-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="11" />
+                  <path d="M16 9v7l5 3M5 16h3m16 0h3M16 5v3m0 16v3" />
+                </svg>
+              </div>
+              <span class="feature-tag">01 / CONCURRENCY</span>
+            </div>
+            <h3>Millions of concurrent connections.</h3>
+            <p>
+              Go’s lightweight goroutine runtime and a lean per-session memory
+              footprint scale horizontally to sustain millions of simultaneous
+              IoT devices and backend services.
+            </p>
+            <a href="../docs/architecture/overview/"
+              >Architecture overview</a
+            >
+          </article>
+          <article>
+            <div class="feature-meta">
+              <div class="feature-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect x="12" y="3" width="8" height="8" rx="2" />
+                  <rect x="2" y="21" width="8" height="8" rx="2" />
+                  <rect x="22" y="21" width="8" height="8" rx="2" />
+                  <path d="M16 11v5H6v5m10-5h10v5" />
+                </svg>
+              </div>
+              <span class="feature-tag">02 / KUBERNETES</span>
+            </div>
+            <h3>Kubernetes-native clustering.</h3>
+            <p>
+              Deploy as a Kubernetes StatefulSet with embedded etcd consensus,
+              mTLS gRPC routing, shared session ownership, and automatic session
+              takeover during rolling updates.
+            </p>
+            <a href="../docs/architecture/clustering/"
+              >Clustering guide</a
+            >
+          </article>
+          <article>
+            <div class="feature-meta">
+              <div class="feature-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect x="4" y="5" width="24" height="18" rx="2" />
+                  <path d="M9 17l4-4 4 3 6-6M11 27h10M16 23v4" />
+                </svg>
+              </div>
+              <span class="feature-tag">03 / OBSERVABILITY</span>
+            </div>
+            <h3>Observability out of the box.</h3>
+            <p>
+              Native Prometheus and OpenTelemetry metrics, structured logging,
+              Kubernetes readiness/liveness probes, and the live Svelte
+              management console.
+            </p>
+            <a href="../docs/deployment/health-readiness/">Observability docs</a>
+          </article>
+          <article>
+            <div class="feature-meta">
+              <div class="feature-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M25 16a9 9 0 1 1-2.6-6.4M25 6v6h-6" />
+                </svg>
+              </div>
+              <span class="feature-tag">04 / EXTENSIBILITY</span>
+            </div>
+            <h3>Blocking hooks &amp; webhooks.</h3>
+            <p>
+              Intercept publish/subscribe operations synchronously over gRPC or
+              HTTP, fan out broker events to async webhooks with circuit
+              breakers, and hot-reload configs via SIGHUP.
+            </p>
+            <a href="../docs/architecture/hooks/"
+              >Hooks &amp; webhooks guide</a
+            >
+          </article>
+          <article>
+            <div class="feature-meta">
+              <div class="feature-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M5 10h16m0 0-4-4m4 4-4 4M27 22H11m0 0 4-4m-4 4 4 4" />
+                </svg>
+              </div>
+              <span class="feature-tag">05 / CROSS-PROTOCOL</span>
+            </div>
+            <h3>Unified multi-protocol routing.</h3>
+            <p>
+              Publish telemetry from MQTT or CoAP devices and consume it from
+              AMQP workers or WebSocket dashboards over the same topic tree,
+              durable queues, and streams.
+            </p>
+            <a href="../docs/messaging/durable-queues/"
+              >Messaging guide</a
+            >
+          </article>
+          <article>
+            <div class="feature-meta">
+              <div class="feature-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="m16 4 11 6v12l-11 6-11-6V10Z" />
+                  <path d="m5 10 11 6 11-6M16 16v12M10 7l12 6" />
+                </svg>
+              </div>
+              <span class="feature-tag">06 / SINGLE BINARY</span>
+            </div>
+            <h3>Edge to cloud, same binary.</h3>
+            <p>
+              Ship one statically compiled Go executable everywhere — minimal
+              container footprint, instant cold start, and zero JVM or Erlang
+              runtime tuning.
+            </p>
+            <a
+              href="../docs/getting-started/quick-start-docker/"
+              >Deployment guide</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="cluster-band">
+        <div class="container section">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">DISTRIBUTED ARCHITECTURE</div>
+              <h2>Cluster natively.<br />Fail over automatically.</h2>
+            </div>
+            <p>
+              Every FluxMQ node embeds etcd for cluster consensus and BadgerDB
+              for local durability — zero external coordinators to deploy or
+              patch.
+            </p>
+          </div>
+          <div class="k8s-diagram">
+            <div class="k8s-header">
+              <span class="mono">KUBERNETES STATEFULSET · FLUXMQ CLUSTER</span>
+              <span class="mono k8s-pill">EMBEDDED ETCD + RAFT + MTLS GRPC</span>
+            </div>
+            <div class="k8s-nodes">
+              <div class="k8s-node is-leader">
+                <div class="k8s-node-top">
+                  <strong class="mono">fluxmq-0</strong>
+                  <span class="mono k8s-role">LEADER</span>
+                </div>
+                <p>Protocols · Queue Manager · BadgerDB · Raft · etcd</p>
+              </div>
+              <span class="k8s-link mono" aria-hidden="true">⇄ mTLS</span>
+              <div class="k8s-node">
+                <div class="k8s-node-top">
+                  <strong class="mono">fluxmq-1</strong>
+                  <span class="mono k8s-role">PEER</span>
+                </div>
+                <p>Protocols · Queue Manager · BadgerDB · Raft · etcd</p>
+              </div>
+              <span class="k8s-link mono" aria-hidden="true">⇄ mTLS</span>
+              <div class="k8s-node">
+                <div class="k8s-node-top">
+                  <strong class="mono">fluxmq-2</strong>
+                  <span class="mono k8s-role">PEER</span>
+                </div>
+                <p>Protocols · Queue Manager · BadgerDB · Raft · etcd</p>
+              </div>
+            </div>
+            <div class="k8s-caps mono">
+              <span>✓ Cross-node topic &amp; $share/ routing</span>
+              <span>✓ Per-queue Raft replication shards</span>
+              <span>✓ Automatic session takeover on rolling updates</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="open-source container">
+        <div class="open-source-top">
+          <div>
+            <div class="eyebrow">NEXT STEP</div>
+            <h2>Encrypted on the wire.<br />Ready to deploy.</h2>
+          </div>
+          <div>
+            <p>
+              Review FluxMQ’s encryption, authorization, and zero-trust security
+              model across every protocol — or spin up a local broker in
+              minutes.
+            </p>
+            <div class="ecosystem-actions">
+              <a class="button" href="../security/">Explore security</a>
+              <a class="button button-outline" href="../#start">Get started</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-top">
+        <a class="brand" href="../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39" /></a
+        ><span>Keep everything in motion.</span
+        ><a href="https://www.absmach.eu">By Abstract Machines</a>
+      </div>
+      <div class="container footer-bottom">
+        <span>Open source under Apache 2.0.</span>
+        <div>
+          <a href="../">Overview</a
+          ><a href="./" aria-current="page">Capabilities</a
+          ><a href="../security/">Security</a
+          ><a href="../about/">About</a
+          ><a href="https://github.com/absmach/fluxmq/blob/main/LICENSE"
+            >License</a
+          ><a href="https://github.com/absmach/fluxmq">GitHub</a
+          ><a href="../docs/">Docs</a>
+        </div>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

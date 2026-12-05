@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#385fd0" />
+    <title>Security — FluxMQ Docs</title>
+    <meta name="description" content="External auth, local principals, TLS/mTLS listeners, and rate limiting" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/fluxmq-favicon.svg" />
+    <link rel="preload" href="../../../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <script>(function(){try{var t=localStorage.getItem("fluxmq-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+    <script src="../../../app.js" defer></script>
+    <script src="../../../docs-ui.js" defer></script>
+    
+  </head>
+  <body class="docs-body" data-docs-root="../../">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="../../../">Overview</a
+          ><a href="../../../capabilities/">Capabilities</a
+          ><a href="../../../security/">Security</a
+          ><a href="../../../about/">About</a
+          ><a href="../../" aria-current="page">Docs</a>
+          <a class="github-link" href="https://github.com/absmach/fluxmq"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+          </button>
+          <a class="button button-small" href="../../../#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="doc-mobile-bar">
+      <div class="container doc-mobile-inner">
+        <button type="button" class="doc-sidebar-toggle" id="doc-sidebar-toggle" aria-expanded="false" aria-controls="doc-sidebar">
+          <span>☰</span> Docs menu
+        </button>
+        <span class="mono doc-mobile-crumb">Configuration</span>
+      </div>
+    </div>
+
+    <div class="container doc-shell">
+      <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+        <div class="doc-search-wrap">
+          <label class="sr-only" for="doc-search-input">Search documentation</label>
+          <input
+            type="search"
+            id="doc-search-input"
+            class="doc-search-input"
+            placeholder="Search docs…  (/)"
+            autocomplete="off"
+          />
+          <div id="doc-search-results" class="doc-search-results" hidden></div>
+        </div>
+        <nav class="doc-nav"><a class='doc-nav-link' href='../../'>Introduction</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Getting Started</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../getting-started/quick-start-docker/'>Quick Start (Docker)</a>
+<a class='doc-nav-link' href='../../getting-started/first-message/'>First Message</a>
+<a class='doc-nav-link' href='../../getting-started/first-durable-queue/'>First Durable Queue</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Concepts</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../concepts/broker/'>Broker</a>
+<a class='doc-nav-link' href='../../concepts/topics/'>Topics</a>
+<a class='doc-nav-link' href='../../concepts/queues/'>Queue Types</a>
+<a class='doc-nav-link' href='../../concepts/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../concepts/shared-subscriptions/'>Shared Subscriptions</a>
+<a class='doc-nav-link' href='../../concepts/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../concepts/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Architecture</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../architecture/overview/'>Overview</a>
+<a class='doc-nav-link' href='../../architecture/routing/'>Routing</a>
+<a class='doc-nav-link' href='../../architecture/hooks/'>Blocking Hooks</a>
+<a class='doc-nav-link' href='../../architecture/webhooks/'>Webhook System</a>
+<a class='doc-nav-link' href='../../architecture/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../architecture/raft-groups/'>Queue Replication Groups (Raft)</a>
+<a class='doc-nav-link' href='../../architecture/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Messaging</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../messaging/publishing-messages/'>Publishing Messages</a>
+<a class='doc-nav-link' href='../../messaging/consuming-messages/'>Consuming Messages</a>
+<a class='doc-nav-link' href='../../messaging/durable-queues/'>Durable Queues</a>
+<a class='doc-nav-link' href='../../messaging/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../messaging/example/'>Example</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Configuration</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../configuration/server/'>Server</a>
+<a class='doc-nav-link' href='../../configuration/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../configuration/clustering/'>Clustering</a>
+<a class='doc-nav-link' href='../../configuration/security/' aria-current="page">Security</a>
+<a class='doc-nav-link' href='../../configuration/hot-reload/'>Hot Reload</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Clients</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../clients/mqtt/'>MQTT</a>
+<a class='doc-nav-link' href='../../clients/http/'>HTTP</a>
+<a class='doc-nav-link' href='../../clients/go-client/'>Go Client</a>
+<a class='doc-nav-link' href='../../clients/websocket/'>WebSocket</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Deployment</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../deployment/running-cluster/'>Running Cluster</a>
+<a class='doc-nav-link' href='../../deployment/running-in-production/'>Running in Production</a>
+<a class='doc-nav-link' href='../../deployment/internal-amqp-local-principals/'>Internal AMQP Local Principals</a>
+<a class='doc-nav-link' href='../../deployment/health-readiness/'>Health &amp; Readiness</a>
+<a class='doc-nav-link' href='../../deployment/performance-tuning/'>Performance Tuning</a></div></div>
+<a class='doc-nav-link' href='../../comparison/'>Comparison</a>
+<a class='doc-nav-link' href='../../roadmap/'>Development Roadmap</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Reference</div><div class='doc-nav-children'><div class='doc-nav-group'><div class='doc-nav-heading mono'>Admin API</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../reference/admin-api/admin/'>Admin</a>
+<a class='doc-nav-link' href='../../reference/admin-api/sessions/'>Sessions</a>
+<a class='doc-nav-link' href='../../reference/admin-api/subscriptions/'>Subscriptions</a>
+<a class='doc-nav-link' href='../../reference/admin-api/health/'>Health</a></div></div>
+<a class='doc-nav-link' href='../../reference/configuration-reference/'>Configuration Reference</a>
+<a class='doc-nav-link' href='../../reference/queue-service/'>Queue Service API</a>
+<a class='doc-nav-link' href='../../reference/cli-reference/'>CLI Reference</a>
+<a class='doc-nav-link' href='../../reference/protocol-reference/'>Protocol Reference</a></div></div></nav>
+      </aside>
+
+      <main id="main" class="doc-main">
+        <header class="doc-header">
+          <div class="eyebrow">CONFIGURATION</div>
+          <h1>Security</h1>
+          <p class="doc-lead">External auth, local principals, TLS/mTLS listeners, and rate limiting</p>
+        </header>
+        <article class="doc-prose">
+          <p><strong>Last Updated:</strong> 1st August 2026</p>
+<h2 id="external-auth-callout">External Auth Callout</h2>
+<p>FluxMQ delegates authentication and authorization to an external service via
+gRPC or HTTP callout. When <code>auth.external.url</code> is set, client connections on
+enabled protocols are
+verified against the external service before being accepted.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">auth:
+  external:
+    url: &quot;https://auth-service.internal:7016&quot;
+    transport: &quot;grpc&quot;     # &quot;grpc&quot; (default) or &quot;http&quot;
+    timeout: 5s
+</code></pre></div>
+<p>The former flat keys such as <code>auth.url</code> are not accepted. This is an
+intentional breaking configuration change; move every external-callout field
+under <code>auth.external</code> before upgrading.</p>
+<p>Authentication requests contain client credentials. Protect the callout hop
+with server-authenticated HTTPS or a service mesh that provides mTLS. The
+built-in HTTPS client uses the host trust store and has no client-certificate
+configuration; deployments that require mTLS must terminate it in a sidecar
+or proxy. Plain HTTP is suitable only for a loopback hop already protected by
+that mesh, never for cross-host traffic.</p>
+<h3 id="per-protocol-auth">Per-Protocol Auth</h3>
+<p>By default, all protocols require auth when <code>auth.external.url</code> is set. The
+<code>protocols</code> map lets you selectively enable or disable the external callout per
+protocol. Internal AMQP services that need local authentication use
+<code>server.amqp091.local</code>; they do not disable authentication on a remote
+listener.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">auth:
+  external:
+    url: &quot;https://auth-service.internal:7016&quot;
+    transport: &quot;grpc&quot;
+    timeout: 5s
+    protocols:
+      mqtt: true
+      http: true
+      coap: true
+      amqp: true
+      amqp091: true
+</code></pre></div>
+<p>Valid protocol keys: <code>mqtt</code>, <code>amqp</code>, <code>amqp091</code>, <code>http</code>, <code>coap</code>.</p>
+<p>When the <code>protocols</code> map is omitted or empty, all protocols require external
+auth. When the map is present, only protocols set to <code>true</code> get external auth;
+all others allow connections without external authentication. Do not disable
+external auth merely to carry internal traffic. Use a local listener with
+a local principal instead.</p>
+<h2 id="internal-amqp-local-principals">Internal AMQP Local Principals</h2>
+<p>AMQP 0.9.1 can expose a separate mTLS-only listener for tightly scoped service
+identities. This listener does not call external auth or blocking hooks and
+does not fall back to external auth for unknown identities.</p>
+<p>This is a service-to-service path for a fixed set of first-party producers
+declared in FluxMQ's own configuration — audit and event streams, internal
+telemetry, and similar broker-adjacent pipelines. Principals are static: adding
+one is a configuration and secret-provisioning change followed by <code>SIGHUP</code>,
+never a runtime registration. There is no dynamic, per-tenant, or per-user
+identity here, and each entry grants exactly the targets it names. Remote
+clients, devices, and tenants authenticate through <code>auth.external</code>.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml"># An exact publish target is single-node only, so this deployment turns
+# clustering off explicitly. See the note below the example.
+cluster:
+  enabled: false
+
+server:
+  amqp091:
+    local:
+      addr: &quot;:5683&quot;
+      max_connections: 32
+      cert_file: &quot;/run/secrets/fluxmq_server_cert&quot;
+      key_file: &quot;/run/secrets/fluxmq_server_key&quot;
+      ca_file: &quot;/run/secrets/local_client_ca&quot;
+      client_auth: &quot;require&quot;
+      min_version: &quot;TLS1.2&quot;
+
+auth:
+  local_principals:
+    - name: &quot;audit-publisher&quot;
+      certificate_uri_san: &quot;spiffe://example.org/audit-publisher&quot;
+      role: &quot;publisher&quot;
+      current_secret_file: &quot;/run/secrets/audit_secret_current&quot;
+      previous_secret_file: &quot;/run/secrets/audit_secret_previous&quot;
+      permissions:
+        publish:
+          - exchange: &quot;&quot;
+            routing_key: &quot;audit.events&quot;
+        subscribe: []
+</code></pre></div>
+<p>The local listener requires a CA-verified certificate URI SAN, SASL
+username, and local secret to match one configured principal. Permissions are
+explicit allowlists of exact routing keys, routing-key prefixes, and
+subscription queues named exactly or by pattern. Port <code>5683</code> must remain on a
+private network and must not be published to the host or Internet.</p>
+<p>An <strong>exact</strong> publish target is single-node only. It is appended and synced on
+the receiving node and never forwarded, so granting one together with
+<code>cluster.enabled</code> is a startup error rather than a deployment whose records some
+consumers cannot reach. <code>cluster.enabled</code> defaults to true, so a principal
+holding an exact target needs it set to false explicitly.</p>
+<p>A <strong>prefix</strong> publish target cannot name a queue, so it never takes that
+single-node durable path: it is an ordinary topic publish, which the cluster
+forwards like any other message, and a principal holding only prefix permissions
+runs clustered without restriction. The permission decides this, exactly as it
+decides how the publication is routed.</p>
+<p>A prefix publication may still be captured by a queue whose <code>topics</code> pattern
+matches it, and that append is not forwarded to nodes that already know the
+queue — remote consumers are served by the delivery engine instead. The startup
+rule does not gate that, deliberately: capture applies to every publisher on
+every protocol, so refusing a local principal for it would single out the one
+publisher whose behavior is declared in configuration. What the rule gates is
+the durable-stream path, which bypasses cluster distribution by design.</p>
+<p>The same rule is applied to reloads against the running node rather than the
+new file. <code>auth.local_principals</code> reloads at runtime while <code>cluster.enabled</code> and
+local listener changes require a restart. A single edit that disables
+clustering or removes the local listener while adding an exact target would
+otherwise apply the target immediately while the node stayed clustered and its
+listener stayed active. Such a reload is refused; make the changes in separate
+steps, restarting in between.</p>
+<p>Publish permissions support only the default exchange (<code>exchange: ""</code>) and
+set exactly one of an exact, non-empty <code>routing_key</code> or a non-empty plain
+<code>routing_key_prefix</code>. Other exchanges and AMQP wildcard syntax are rejected
+when the configuration is loaded. At publish time the ACL is applied to the
+resolved exchange, so a client may address the default exchange as <code>""</code> or as
+<code>amq.default</code>.</p>
+<p>An exact publish target must be a pre-provisioned protected stream on a queue
+store that provides real crash durability; the in-memory queue store cannot back one.
+Publisher confirms are sent only after the append and its durability barrier
+complete. The wait for that barrier is bounded: an fsync cannot be cancelled
+once started, so FluxMQ stops waiting after the internal publish timeout and
+NACKs rather than leaving the connection stalled. An abandoned append may still
+complete, so a NACK does not prove the record was not written. The number of
+abandoned appends waiting on one stream is capped; publications beyond that cap
+are refused before any storage work starts, and both outcomes close the channel
+so a stalled stream cannot accumulate retries.</p>
+<p>What a principal may do here is decided by its <a href="#principal-roles">role</a>, not by
+this listener. A <code>publisher</code> is refused every consume, <code>basic.get</code>, and
+<code>queue.declare</code>; a <code>service</code> is admitted subject to its own subscribe ACL.</p>
+<p>Local-principal counters are exposed under
+<code>by_protocol.amqp.local_principals</code> in <code>GET /api/v1/stats</code>. They cover active
+connections, authentication success/failure, publish, subscribe and operation
+denials, reload success/failure, and forced disconnects. The counters are
+bounded and do not use principal names, certificate values, or routing keys as
+dimensions.</p>
+<p>See <a href="../../deployment/internal-amqp-local-principals/">Internal AMQP Local Principals</a>
+for the complete production configuration, rotation process, tests, and
+rollout contract.</p>
+<h2 id="reserved-message-properties">Reserved Message Properties</h2>
+<p>Message property names beginning with <code>_flux.</code> are reserved for broker-internal
+state passed between first-party services. They are not part of the client
+API, and no client may set or read one.</p>
+<p>The boundary is the listener's trust policy, not the protocol. Only the AMQP
+0.9.1 <code>local</code> listener and its deprecated <code>internal</code> and <code>service</code> aliases are
+trusted, because they admit solely mTLS peers whose verified certificate URI
+SAN matches a principal declared in FluxMQ's own configuration. Every other connection — MQTT, HTTP, CoAP, AMQP
+1.0, and AMQP 0.9.1 on the remote listener — is treated as a tenant or device:</p>
+<ul>
+<li><strong>Ingress</strong>: reserved properties supplied by an untrusted publisher are
+  dropped before routing, so a reserved value can never be forged by a client.</li>
+<li><strong>Egress</strong>: reserved properties are omitted from deliveries to untrusted
+  consumers, so a client cannot observe state another service set.</li>
+</ul>
+<p>Speaking AMQP does not by itself confer trust, and an externally authenticated
+AMQP client is never treated as a service.</p>
+<h3 id="principal-roles">Principal Roles</h3>
+<p>A local principal carries a <strong>role</strong>, and the role is what decides its
+capability. Roles live on the principal rather than on a listener because
+nothing binds a principal to a listener: any principal with a valid certificate
+and secret can connect to any local listener, so a capability granted by a port
+would be granted to every principal able to reach that port.</p>
+<div class='doc-table-wrap'><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>May publish</th>
+<th>May consume</th>
+<th>May relay an origin identity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publisher</code> (default)</td>
+<td>yes, per its ACL</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>yes, per its ACL</td>
+<td>yes, per its ACL</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>publisher</code> is the default when <code>role</code> is omitted, so an unspecified principal
+gets the least privilege. It is the audit-publisher shape: its publications are
+its own records, so it may never attribute one to another origin.</p>
+<p><code>service</code> additionally runs consumers and may relay the true origin of messages
+it did not author. It is what makes the reserved-property namespace useful in
+both directions rather than write-only, because a service can read what another
+service set.</p>
+<p>A role grants no blanket access. Every operation is still authorized against the
+principal's own ACL:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">auth:
+  local_principals:
+    - name: rules-engine
+      certificate_uri_san: spiffe://absmach/magistrala/rules-engine
+      role: service
+      current_secret_file: /run/secrets/re-current
+      permissions:
+        publish:
+          - routing_key_prefix: &quot;m.&quot;
+        subscribe:
+          - m
+</code></pre></div>
+<p>Declaring <code>permissions.subscribe</code> on a <code>publisher</code> is rejected at load rather
+than silently ignored, so a principal's configuration cannot suggest a
+capability it does not have.</p>
+<p>The role joins the permissions fingerprint, so demoting a <code>service</code> to a
+<code>publisher</code> revokes its live sessions exactly as narrowing an ACL or rotating a
+credential does. A demoted principal does not keep consuming until it happens to
+reconnect.</p>
+<h3 id="listeners">Listeners</h3>
+<p><code>server.amqp091.local</code> admits mTLS peers whose verified certificate URI SAN
+matches a configured principal. It confers no capability of its own. Configure
+more than one local listener only when you want, say, the audit path and the
+service path on separate network segments; one is enough otherwise. Each
+requires a configured principal. Whether a deployment may run clustered is a
+question about the permissions its principals hold, not about the listener: see
+the exact-versus-prefix distinction above.</p>
+<p><code>server.amqp091.internal</code> and <code>server.amqp091.service</code> are deprecated aliases
+for <code>local</code>. They behave identically to it and to each other, and FluxMQ logs a
+warning naming any that are still in use. They exist because capability used to
+be a property of the listener; it is now a property of the principal, so the
+distinction they drew no longer means anything.</p>
+<p><code>subscribe</code> names queues, either exactly or by pattern; duplicates, blank
+entries, surrounding whitespace, malformed wildcards, and entries written as
+queue addresses (<code>$queue/m</code>) are rejected at load. A principal declaring no
+<code>subscribe</code> entry is refused a consumer even with the <code>service</code> role, and one
+declaring no <code>publish</code> entry cannot publish. Unlike exact publish targets,
+subscribe targets need no matching <code>queues</code> entry: the durability contract those
+carry exists because local publishes are acknowledged as crash-durable, which
+does not apply to reading.</p>
+<h4 id="subscribe-patterns">Subscribe patterns</h4>
+<p>A queue name is a dot-separated namespace, and a service often consumes a family
+of queues whose names it cannot enumerate in broker configuration for the same
+reason a publisher cannot enumerate tenant identifiers. A subscribe entry may
+therefore carry wildcards:</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">        subscribe:
+          - m.*.events    # one level:      m.acme.events, not m.acme.eu.events
+          - audit.#       # zero or more:   audit, audit.write, audit.write.raw
+          - audit.events   # exact
+</code></pre></div>
+<p>Levels are separated by <code>.</code>, <code>#</code> is the multi-level wildcard, and <code>*</code> and <code>+</code>
+are both the single-level one — which of those two a service writes follows the
+protocol it speaks rather than what it is asking for, so <code>m.*.events</code> and
+<code>m.+.events</code> are one grant. As in MQTT, <code>#</code> also matches its own root, so
+<code>audit.#</code> grants <code>audit</code> itself.</p>
+<p>Only <code>.</code> separates levels. A queue name is a name rather than an address, and
+nothing constrains the characters in one, so <code>/</code> and a leading <code>$</code> are ordinary
+characters: a queue may legitimately be called <code>a/b</code> or <code>$internal</code>, and an entry
+names it literally. An entry written <code>audit/+</code> is therefore a malformed
+single-level name rather than a pattern, and is rejected as one. Only the
+<code>$queue/</code> address prefix is refused, because an entry beginning with it names no
+queue and would grant nothing.</p>
+<p>The trade is that <code>*</code>, <code>+</code> and <code>#</code> cannot appear literally in a queue name an
+entry names, which is the same trade every wildcard syntax makes.</p>
+<p>The wildcard applies only to the ACL. The queue a client asks for is always
+treated as a literal name, so a caller cannot widen an exact grant by asking for
+a queue whose name reads as a filter.</p>
+<p>Keep a pattern as narrow as the service's queue namespace allows: its
+non-wildcard levels are what separate one service's reach from another's. Unlike
+<code>routing_key_prefix</code>, which is a wildcard by construction and so must never be
+written as one, a subscribe pattern states exactly what it grants.</p>
+<p>Patterns join the permissions fingerprint in their own right, so an exact entry
+and a pattern that happens to match the same queue today are different grants:
+replacing <code>audit.#</code> with <code>audit.events</code> revokes the sessions authenticated under
+the wider one, as narrowing any ACL does. Respelling <code>*</code> as <code>+</code> is not a change
+and revokes nothing.</p>
+<p>A subscribe permission grants reads and nothing else. <code>basic.consume</code> is
+allowed for the queues it names, and <code>queue.declare</code> is allowed only in its
+passive form, to assert that a queue exists. A non-passive declare creates a
+queue and rewrites the type, retention, TTL and durability of one that already
+exists, which is a configuration write: services consume queues that were
+provisioned for them, so they never need it. <code>basic.get</code>, <code>queue.bind</code>,
+<code>queue.unbind</code>, <code>queue.purge</code>, and <code>queue.delete</code> are refused.</p>
+<p>Consumption also uses a non-mutating queue-manager operation: it fails if the
+queue does not exist and a stream cursor is refused for a queue not already
+configured as a stream. A read grant therefore cannot create a queue or change
+its type indirectly through <code>basic.consume</code>.</p>
+<p><code>subscribe</code> names queues, but a client addresses one through the queue prefix,
+so <code>subscribe: [m]</code> authorizes <code>basic.consume</code> on <code>$queue/m</code>. The wire value is
+resolved before it is matched, and an address that resolves to no queue —
+a bare <code>m</code>, or a pub/sub filter — is refused, because no entry grants one.
+<code>queue.declare</code> follows AMQP queue-name semantics instead: its passive assertion
+uses the bare name <code>m</code>, which is matched directly against the same ACL entry.</p>
+<h4 id="publish-targets-exact-keys-and-prefixes">Publish targets: exact keys and prefixes</h4>
+<p>A publish permission sets exactly one of <code>routing_key</code> or <code>routing_key_prefix</code>.</p>
+<p><code>routing_key</code> names one exact target. It is what a durable-stream publisher
+needs, because the routing key is the queue it appends to, so it must also
+appear under <code>queues</code>. The audit publisher uses this form.</p>
+<p><code>routing_key_prefix</code> grants every routing key beneath it and is checked against
+no queue, so it authorizes topic publishing rather than a durable append. It
+exists because a service publishes to topics built from its own runtime data —
+a tenant identifier, a channel identifier, a subtopic — which cannot be
+enumerated in broker configuration. The Rules Engine republishing a rule output
+to <code>m.&lt;domain&gt;.c.&lt;channel&gt;.&lt;subtopic&gt;</code> is the motivating case.</p>
+<p>The permission that matched decides how the publication is delivered. An exact
+target is appended to its protected stream and synced before the publisher
+confirm; a prefix match is always routed as an ordinary topic publish and
+carries no durability barrier. A prefix grant can never <em>address</em> a queue,
+whatever routing key it covers — not through a <code>$queue/</code>-shaped prefix, and not
+through a routing key that happens to name a configured stream — because it was
+authorized against no <code>queues</code> entry. This is a property of the permission, not
+of the port the principal connected to, so one <code>permissions.publish</code> entry means
+the same thing everywhere.</p>
+<h4 id="local-principals-and-capture">Local principals and capture</h4>
+<p>Not addressing a queue is not the same as not reaching one. A queue whose
+<code>topics</code> pattern matches an ordinary topic captures every publish on it, and a
+prefix-authorized publication is an ordinary topic publish like any other. A
+principal holding <code>routing_key_prefix: "m."</code> is therefore persisted into a queue
+configured as <code>topics: ["m/#"]</code>, exactly as an MQTT client publishing the same
+topic would be. See <a href="../../messaging/durable-queues/#capturing-ordinary-topics">Capturing Ordinary Topics</a>.</p>
+<p>This is deliberate, and it is why the two mechanisms answer different questions:</p>
+<ul>
+<li><strong><code>permissions.publish</code> decides what a principal may publish.</strong> It is about
+  topics and routing keys, and it is the only thing the ACL constrains.</li>
+<li><strong><code>queues[].topics</code> decides what gets persisted, for every publisher.</strong> It is
+  not part of any ACL and applies uniformly across protocols and auth modes.</li>
+</ul>
+<p>The practical consequence is that a principal's write reach is not readable from
+its ACL alone. Adding a queue pattern grants persistence to every publisher
+already permitted on those topics, with no ACL edit, no permissions-fingerprint
+change, and therefore no session revocation. <strong>Treat <code>queues[].topics</code> as a
+security-relevant setting</strong> and review it alongside the ACLs it silently widens.</p>
+<p>The exact-target path is unaffected: it names one protected stream, requires a
+matching <code>queues</code> entry, and is appended and synced before the confirm. That
+contract is what the exact form exists to carry, and pattern capture neither
+provides nor weakens it.</p>
+<p>A prefix is a wildcard by construction and must never be written as one:
+<code>m.#</code> is rejected, because accepting it would silently grant the literal <code>#</code>
+as well. Prefix matching is a plain string prefix over the routing key and
+applies only to the default exchange, the same restriction every publish
+permission carries.</p>
+<p>Keep the prefix as narrow as the service's topic namespace allows. It is what
+separates one service's reach from another's, so <code>m.</code> is a meaningful boundary
+while an empty or single-character prefix is not. The same string as an exact
+key and as a prefix are different grants and produce different permissions
+fingerprints, so narrowing one into the other revokes existing sessions.</p>
+<p>The role and both ACLs share one permissions fingerprint, so narrowing any of
+them revokes the sessions that authenticated under the wider one, exactly as a
+credential rotation does.</p>
+<p>The admin API (<code>server.api</code>) is exempt because it is an operator plane, not a
+client plane: it is unauthenticated and already exposes session inspection and
+configuration reload, so a caller that can reach it holds broker-administrator
+capability. Its queue append and read operations therefore pass properties
+through unchanged. Keep that listener on a private network.</p>
+<h2 id="origin-identity">Origin Identity</h2>
+<p>Every published message carries <code>client_id</code>, <code>external_id</code>, and <code>protocol</code>
+properties describing who published it and over which transport. These are
+stamped from the authenticated connection, so a publisher cannot attribute its
+message to another principal or claim it arrived over another protocol.</p>
+<p>A local principal with the <code>service</code> role may relay a message it did not
+author, overriding <code>external_id</code> and <code>protocol</code> with the true origin by setting
+them as message headers. A <code>publisher</code> may not: its publications are its own
+records, and a relayed origin would make one disagree with the principal that
+authenticated. Because the rule follows the role rather than the listener, a
+publisher stays a publisher on whichever local listener it connects to.</p>
+<p>Untrusted connections on every protocol — including AMQP 0.9.1 remote and AMQP
+1.0 — have any supplied value discarded and replaced with their own
+authenticated identity.</p>
+<h2 id="blocking-hooks">Blocking Hooks</h2>
+<p>Blocking hooks are optional synchronous callouts for operations that need an
+external allow/deny or normalization decision before FluxMQ continues. Hooks
+run after authentication and before final authorization of the effective topic
+or filter.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">hooks:
+  url: &quot;https://hooks.internal:7017&quot;
+  transport: &quot;grpc&quot;
+  timeout: &quot;500ms&quot;
+  fail_mode: &quot;deny&quot;
+  protocols:
+    mqtt: true
+    amqp: true
+    amqp091: true
+    http: true
+    coap: false
+  events:
+    auth_on_register: true
+    auth_on_publish: true
+    auth_on_subscribe: true
+    auth_on_unsubscribe: true
+</code></pre></div>
+<p>See <a href="../../architecture/hooks/">Blocking Hooks</a> for request and response details.</p>
+<h2 id="tls-and-mtls">TLS and mTLS</h2>
+<p>Listeners share TLS fields across <code>tls</code> and <code>mtls</code> blocks.</p>
+<p>MQTT mTLS listeners use bound two-factor authentication. The TLS handshake
+must verify a client certificate, MQTT CONNECT must carry non-empty username
+and password credentials, the external MQTT authenticator must accept them,
+and the identity it returns must exactly equal the verified leaf certificate's
+subject common name (CN). The password is never stored in or compared with the
+certificate.</p>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">server:
+  mqtt:
+    tcp:
+      tls:
+        addr: &quot;:8883&quot;
+        cert_file: &quot;/path/server.crt&quot;
+        key_file: &quot;/path/server.key&quot;
+      mtls:
+        addr: &quot;:8884&quot;
+        cert_file: &quot;/path/server.crt&quot;
+        key_file: &quot;/path/server.key&quot;
+        ca_file: &quot;/path/clients-ca.crt&quot;
+        client_auth: &quot;require&quot;
+
+auth:
+  external:
+    url: &quot;https://identity.internal:7016&quot;
+    protocols:
+      mqtt: true
+</code></pre></div>
+<p>There is no prefix removal or configurable template. If authentication returns
+external identity <code>345b23ea-3263-4592-bb60-b49df57aa5ac</code>, the certificate CN
+must be exactly <code>345b23ea-3263-4592-bb60-b49df57aa5ac</code>.</p>
+<p><code>client_auth</code> is checked by effective TLS mode, not by spelling. <code>require</code>,
+<code>require_and_verify</code>, <code>require-and-verify</code>, and <code>requireandverify</code> all select
+<code>RequireAndVerifyClientCert</code>, as does leaving it unset when <code>ca_file</code> is
+present. Modes that do not verify the peer, such as <code>require_any</code> and
+<code>verify_if_given</code>, are refused on an MQTT <code>mtls</code> listener.</p>
+<h3 id="the-binding-is-enforced-per-listener">The binding is enforced per listener</h3>
+<p>The certificate factor is applied where the certificate is verified. Enabling
+an MQTT <code>mtls</code> listener turns on <code>auth.external</code> for MQTT as a whole, so every
+other MQTT listener that is enabled at the same time authenticates the same
+principals with credentials alone. A principal required to present a
+certificate on <code>server.mqtt.tcp.mtls</code> can still reach the broker over
+<code>server.mqtt.tcp.v5</code> if that listener is also configured. The broker logs a
+warning naming those listeners at startup. Where the certificate must be
+mandatory, expose only the <code>mtls</code> listeners, or keep the others on a network
+the clients in question cannot reach.</p>
+<h3 id="sessions-and-identity">Sessions and identity</h3>
+<p>The resolved identity is stored on the session. A persistent session bound to
+one principal refuses a reconnect that resolves the same client ID to another
+principal, including a reconnect arriving on a different listener and a
+cross-node takeover. Clean Start establishes a session for another principal
+deliberately and behaves the same on every node.</p>
+<p>A session persisted before its client had a resolved identity is bound to no
+principal. Reconnecting to it over a plain or TLS listener adopts it. An mTLS
+connection instead discards it and starts fresh, logging
+<code>mqtt_unbound_session_discarded</code>: inheriting subscriptions made before the
+identity was bound would hand them to the certificate-bound principal, and
+refusing the connect would lock a client out of its own client ID. This holds
+wherever the session is: in memory on this node, in local storage, or on the
+node that currently owns it.</p>
+<p>In a cluster the node that owns a session checks the identity before it hands
+any state over, so a refused takeover leaves the owner's session connected and
+untouched. That check refuses only a session bound to a different principal.
+Whether an unbound session may be adopted is the arriving node's decision, made
+after the transfer, because that is the node that knows which listener the
+CONNECT arrived on.</p>
+<h2 id="inter-broker-tls">Inter-Broker TLS</h2>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">cluster:
+  transport:
+    tls_enabled: true
+    tls_cert_file: &quot;/path/transport.crt&quot;
+    tls_key_file: &quot;/path/transport.key&quot;
+    tls_ca_file: &quot;/path/transport-ca.crt&quot;
+</code></pre></div>
+<h2 id="rate-limiting">Rate Limiting</h2>
+<div class='doc-code'><div class='doc-code-bar mono'><span>yaml</span><button type='button' class='doc-copy-btn'>Copy</button></div><pre><code class="language-yaml">ratelimit:
+  enabled: true
+  connection:
+    enabled: true
+    rate: 50
+    burst: 200
+  message:
+    enabled: true
+    rate: 500
+    burst: 2000
+</code></pre></div>
+<h2 id="learn-more">Learn More</h2>
+<ul>
+<li><a href="../../reference/configuration-reference/">Configuration reference</a></li>
+</ul>
+        </article>
+        <nav class='doc-pager' aria-label='Documentation pagination'><a class='doc-pager-link' href='../../configuration/clustering/'><span class='mono'>← PREVIOUS</span><strong>Clustering</strong></a><a class='doc-pager-link is-next' href='../../configuration/hot-reload/'><span class='mono'>NEXT →</span><strong>Hot Reload</strong></a></nav>
+      </main>
+
+      <aside class='doc-toc' aria-label='On this page'><div class='doc-toc-title mono'>ON THIS PAGE</div><nav><a class='doc-toc-link' href='#external-auth-callout'>External Auth Callout</a><a class='doc-toc-link is-sub' href='#per-protocol-auth'>Per-Protocol Auth</a><a class='doc-toc-link' href='#internal-amqp-local-principals'>Internal AMQP Local Principals</a><a class='doc-toc-link' href='#reserved-message-properties'>Reserved Message Properties</a><a class='doc-toc-link is-sub' href='#principal-roles'>Principal Roles</a><a class='doc-toc-link is-sub' href='#listeners'>Listeners</a><a class='doc-toc-link' href='#origin-identity'>Origin Identity</a><a class='doc-toc-link' href='#blocking-hooks'>Blocking Hooks</a><a class='doc-toc-link' href='#tls-and-mtls'>TLS and mTLS</a><a class='doc-toc-link is-sub' href='#the-binding-is-enforced-per-listener'>The binding is enforced per listener</a><a class='doc-toc-link is-sub' href='#sessions-and-identity'>Sessions and identity</a><a class='doc-toc-link' href='#inter-broker-tls'>Inter-Broker TLS</a><a class='doc-toc-link' href='#rate-limiting'>Rate Limiting</a><a class='doc-toc-link' href='#learn-more'>Learn More</a></nav></aside>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-top">
+        <a class="brand" href="../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39" /></a
+        ><span>Keep everything in motion.</span
+        ><a href="https://www.absmach.eu">By Abstract Machines</a>
+      </div>
+      <div class="container footer-bottom">
+        <span>Open source under Apache 2.0.</span>
+        <div>
+          <a href="../../../">Overview</a
+          ><a href="../../../capabilities/">Capabilities</a
+          ><a href="../../../security/">Security</a
+          ><a href="../../../about/">About</a
+          ><a href="../../" aria-current="page">Docs</a
+          ><a href="https://github.com/absmach/fluxmq/blob/main/LICENSE">License</a
+          ><a href="https://github.com/absmach/fluxmq">GitHub</a>
+        </div>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

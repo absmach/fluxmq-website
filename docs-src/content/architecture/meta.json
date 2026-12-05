@@ -1,0 +1,12 @@
+{
+  "title": "Architecture",
+  "pages": [
+    "overview",
+    "routing",
+    "hooks",
+    "webhooks",
+    "storage",
+    "raft-groups",
+    "clustering"
+  ]
+}

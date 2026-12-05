@@ -1,0 +1,12 @@
+{
+  "title": "Concepts",
+  "pages": [
+    "broker",
+    "topics",
+    "queues",
+    "consumer-groups",
+    "shared-subscriptions",
+    "storage",
+    "clustering"
+  ]
+}

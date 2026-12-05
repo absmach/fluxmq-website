@@ -1,0 +1,20 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Logs & archives
+*.log
+*.tar.gz
+*.zip

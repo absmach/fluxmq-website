@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#385fd0" />
+    <title>Running in Production — FluxMQ Docs</title>
+    <meta name="description" content="Production checklist covering performance, scaling, observability, and operational safety" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/fluxmq-favicon.svg" />
+    <link rel="preload" href="../../../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <script>(function(){try{var t=localStorage.getItem("fluxmq-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+    <script src="../../../app.js" defer></script>
+    <script src="../../../docs-ui.js" defer></script>
+    
+  </head>
+  <body class="docs-body" data-docs-root="../../">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="../../../">Overview</a
+          ><a href="../../../capabilities/">Capabilities</a
+          ><a href="../../../security/">Security</a
+          ><a href="../../../about/">About</a
+          ><a href="../../" aria-current="page">Docs</a>
+          <a class="github-link" href="https://github.com/absmach/fluxmq"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+          </button>
+          <a class="button button-small" href="../../../#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="doc-mobile-bar">
+      <div class="container doc-mobile-inner">
+        <button type="button" class="doc-sidebar-toggle" id="doc-sidebar-toggle" aria-expanded="false" aria-controls="doc-sidebar">
+          <span>☰</span> Docs menu
+        </button>
+        <span class="mono doc-mobile-crumb">Deployment</span>
+      </div>
+    </div>
+
+    <div class="container doc-shell">
+      <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+        <div class="doc-search-wrap">
+          <label class="sr-only" for="doc-search-input">Search documentation</label>
+          <input
+            type="search"
+            id="doc-search-input"
+            class="doc-search-input"
+            placeholder="Search docs…  (/)"
+            autocomplete="off"
+          />
+          <div id="doc-search-results" class="doc-search-results" hidden></div>
+        </div>
+        <nav class="doc-nav"><a class='doc-nav-link' href='../../'>Introduction</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Getting Started</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../getting-started/quick-start-docker/'>Quick Start (Docker)</a>
+<a class='doc-nav-link' href='../../getting-started/first-message/'>First Message</a>
+<a class='doc-nav-link' href='../../getting-started/first-durable-queue/'>First Durable Queue</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Concepts</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../concepts/broker/'>Broker</a>
+<a class='doc-nav-link' href='../../concepts/topics/'>Topics</a>
+<a class='doc-nav-link' href='../../concepts/queues/'>Queue Types</a>
+<a class='doc-nav-link' href='../../concepts/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../concepts/shared-subscriptions/'>Shared Subscriptions</a>
+<a class='doc-nav-link' href='../../concepts/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../concepts/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Architecture</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../architecture/overview/'>Overview</a>
+<a class='doc-nav-link' href='../../architecture/routing/'>Routing</a>
+<a class='doc-nav-link' href='../../architecture/hooks/'>Blocking Hooks</a>
+<a class='doc-nav-link' href='../../architecture/webhooks/'>Webhook System</a>
+<a class='doc-nav-link' href='../../architecture/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../architecture/raft-groups/'>Queue Replication Groups (Raft)</a>
+<a class='doc-nav-link' href='../../architecture/clustering/'>Clustering</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Messaging</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../messaging/publishing-messages/'>Publishing Messages</a>
+<a class='doc-nav-link' href='../../messaging/consuming-messages/'>Consuming Messages</a>
+<a class='doc-nav-link' href='../../messaging/durable-queues/'>Durable Queues</a>
+<a class='doc-nav-link' href='../../messaging/consumer-groups/'>Consumer Groups</a>
+<a class='doc-nav-link' href='../../messaging/example/'>Example</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Configuration</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../configuration/server/'>Server</a>
+<a class='doc-nav-link' href='../../configuration/storage/'>Storage</a>
+<a class='doc-nav-link' href='../../configuration/clustering/'>Clustering</a>
+<a class='doc-nav-link' href='../../configuration/security/'>Security</a>
+<a class='doc-nav-link' href='../../configuration/hot-reload/'>Hot Reload</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Clients</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../clients/mqtt/'>MQTT</a>
+<a class='doc-nav-link' href='../../clients/http/'>HTTP</a>
+<a class='doc-nav-link' href='../../clients/go-client/'>Go Client</a>
+<a class='doc-nav-link' href='../../clients/websocket/'>WebSocket</a></div></div>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Deployment</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../deployment/running-cluster/'>Running Cluster</a>
+<a class='doc-nav-link' href='../../deployment/running-in-production/' aria-current="page">Running in Production</a>
+<a class='doc-nav-link' href='../../deployment/internal-amqp-local-principals/'>Internal AMQP Local Principals</a>
+<a class='doc-nav-link' href='../../deployment/health-readiness/'>Health &amp; Readiness</a>
+<a class='doc-nav-link' href='../../deployment/performance-tuning/'>Performance Tuning</a></div></div>
+<a class='doc-nav-link' href='../../comparison/'>Comparison</a>
+<a class='doc-nav-link' href='../../roadmap/'>Development Roadmap</a>
+<div class='doc-nav-group'><div class='doc-nav-heading mono'>Reference</div><div class='doc-nav-children'><div class='doc-nav-group'><div class='doc-nav-heading mono'>Admin API</div><div class='doc-nav-children'><a class='doc-nav-link' href='../../reference/admin-api/admin/'>Admin</a>
+<a class='doc-nav-link' href='../../reference/admin-api/sessions/'>Sessions</a>
+<a class='doc-nav-link' href='../../reference/admin-api/subscriptions/'>Subscriptions</a>
+<a class='doc-nav-link' href='../../reference/admin-api/health/'>Health</a></div></div>
+<a class='doc-nav-link' href='../../reference/configuration-reference/'>Configuration Reference</a>
+<a class='doc-nav-link' href='../../reference/queue-service/'>Queue Service API</a>
+<a class='doc-nav-link' href='../../reference/cli-reference/'>CLI Reference</a>
+<a class='doc-nav-link' href='../../reference/protocol-reference/'>Protocol Reference</a></div></div></nav>
+      </aside>
+
+      <main id="main" class="doc-main">
+        <header class="doc-header">
+          <div class="eyebrow">DEPLOYMENT</div>
+          <h1>Running in Production</h1>
+          <p class="doc-lead">Production checklist covering performance, scaling, observability, and operational safety</p>
+        </header>
+        <article class="doc-prose">
+          <p><strong>Last Updated:</strong> 5th February 2026</p>
+<p>Production readiness is workload-dependent. Use the benchmark suites in <code>benchmarks/</code> and validate on your target hardware and network before making production commitments.</p>
+<h2 id="benchmarking">Benchmarking</h2>
+<ul>
+<li>See <code>benchmarks/README.md</code> for available benchmarks and how to run them.</li>
+<li>Run benchmarks on the same class of hardware you plan to deploy.</li>
+<li>Capture results with <code>-benchmem</code> and keep baselines in version control if needed.</li>
+</ul>
+<h2 id="practical-tuning-levers">Practical Tuning Levers</h2>
+<ul>
+<li><code>max_connections</code> on every listener you expose (<code>server.mqtt.tcp.*</code>, <code>server.mqtt.websocket.*</code>, <code>server.amqp*</code>): protect the broker from excess concurrent connections. Counted on accepted sockets, so a peer that connects without completing a handshake still consumes quota</li>
+<li><code>read_timeout</code> and <code>write_timeout</code> on <code>server.mqtt.tcp.*</code> and <code>server.mqtt.websocket.*</code>: evict peers that stall before a session starts, or that stop reading afterwards. Both default to <code>60s</code>; leaving them at <code>0</code> removes the bound</li>
+<li><code>session.max_sessions</code>: cap active MQTT sessions</li>
+<li><code>broker.max_message_size</code>: limit payload size, and with it the memory a peer can make the broker buffer before it is authenticated</li>
+<li><code>session.max_offline_queue_size</code> and <code>session.max_inflight_messages</code>: control per-client memory usage</li>
+<li><code>session.max_send_queue_size</code> and <code>session.disconnect_on_full</code>: tune slow-subscriber behavior under fan-out</li>
+<li><code>queues.*.limits</code>: bound queue depth, message size, and TTL</li>
+</ul>
+<h2 id="durability">Durability</h2>
+<ul>
+<li><code>storage.recover_on_startup</code> is <code>false</code> by default, which means a corrupted
+  log segment fails startup rather than being silently truncated. Keep it that
+  way: it turns silent data loss into a startup error you can act on. Enable it
+  deliberately, after taking a backup, when you have decided to discard the
+  damaged tail. See <a href="../../reference/configuration-reference/">Storage</a>.</li>
+</ul>
+<h2 id="os-and-runtime-considerations">OS and Runtime Considerations</h2>
+<ul>
+<li>Ensure file descriptor limits are high enough for your target connection count.</li>
+<li>Tune TCP keepalive and timeouts based on your workload (IoT vs low-latency systems).</li>
+<li>Measure with production-like TLS settings if TLS is enabled in production.</li>
+<li>For Go runtime and GC tuning (<code>GOGC</code>, <code>GOMEMLIMIT</code>), see <a href="../../deployment/performance-tuning/">Performance Tuning</a>.</li>
+</ul>
+<h2 id="cluster-scaling">Cluster Scaling</h2>
+<ul>
+<li>Clustering spreads sessions and subscriptions across nodes but requires etcd coordination.</li>
+<li>Use multiple nodes to improve availability and distribute connections.</li>
+<li>Queue replication is optional and configured via <code>cluster.raft</code>.</li>
+</ul>
+<h2 id="security-basics">Security Basics</h2>
+<ul>
+<li>Prefer TLS/mTLS listeners in <code>server.*.tls</code> and <code>server.*.mtls</code>.</li>
+<li>If you enable inter-broker transport TLS, configure <code>cluster.transport.tls_*</code>.</li>
+<li>Use <code>ratelimit.*</code> to protect against connection and message floods.</li>
+</ul>
+<h2 id="observability">Observability</h2>
+<ul>
+<li>Enable OpenTelemetry metrics via <code>server.metrics_enabled</code> and <code>server.metrics_addr</code>.</li>
+<li>Consider enabling traces only for debugging (<code>server.otel_traces_enabled</code>).</li>
+</ul>
+<p>For configuration details, see <a href="../../reference/configuration-reference/">Configuration reference</a>.</p>
+        </article>
+        <nav class='doc-pager' aria-label='Documentation pagination'><a class='doc-pager-link' href='../../deployment/running-cluster/'><span class='mono'>← PREVIOUS</span><strong>Running Cluster</strong></a><a class='doc-pager-link is-next' href='../../deployment/internal-amqp-local-principals/'><span class='mono'>NEXT →</span><strong>Internal AMQP Local Principals</strong></a></nav>
+      </main>
+
+      <aside class='doc-toc' aria-label='On this page'><div class='doc-toc-title mono'>ON THIS PAGE</div><nav><a class='doc-toc-link' href='#benchmarking'>Benchmarking</a><a class='doc-toc-link' href='#practical-tuning-levers'>Practical Tuning Levers</a><a class='doc-toc-link' href='#durability'>Durability</a><a class='doc-toc-link' href='#os-and-runtime-considerations'>OS and Runtime Considerations</a><a class='doc-toc-link' href='#cluster-scaling'>Cluster Scaling</a><a class='doc-toc-link' href='#security-basics'>Security Basics</a><a class='doc-toc-link' href='#observability'>Observability</a></nav></aside>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-top">
+        <a class="brand" href="../../../" aria-label="FluxMQ home"
+          ><img
+            class="logo-light"
+            src="../../../assets/fluxmq-wordmark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39"
+          /><img
+            class="logo-dark"
+            src="../../../assets/fluxmq-wordmark-dark.svg"
+            alt="FluxMQ"
+            width="158"
+            height="39" /></a
+        ><span>Keep everything in motion.</span
+        ><a href="https://www.absmach.eu">By Abstract Machines</a>
+      </div>
+      <div class="container footer-bottom">
+        <span>Open source under Apache 2.0.</span>
+        <div>
+          <a href="../../../">Overview</a
+          ><a href="../../../capabilities/">Capabilities</a
+          ><a href="../../../security/">Security</a
+          ><a href="../../../about/">About</a
+          ><a href="../../" aria-current="page">Docs</a
+          ><a href="https://github.com/absmach/fluxmq/blob/main/LICENSE">License</a
+          ><a href="https://github.com/absmach/fluxmq">GitHub</a>
+        </div>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
