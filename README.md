@@ -1,12 +1,8 @@
-# FluxMQ Website & Documentation
-
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="dist/assets/fluxmq-wordmark-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="dist/assets/fluxmq-wordmark.svg" />
-    <img alt="FluxMQ" src="dist/assets/fluxmq-wordmark.svg" width="220" />
-  </picture>
+  <img alt="FluxMQ" src="dist/assets/fluxmq-symbol.svg" width="52" />
 </p>
+
+<h1 align="center">FluxMQ Website &amp; Documentation</h1>
 
 <p align="center">
   <strong>Product website and documentation portal for <a href="https://github.com/absmach/fluxmq">FluxMQ</a></strong> — the cloud-native, multi-protocol message broker written in Go by <a href="https://www.absmach.eu">Abstract Machines</a>.
