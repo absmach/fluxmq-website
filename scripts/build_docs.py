@@ -453,6 +453,15 @@ def render_page_html(
     <meta name="theme-color" content="#385fd0" />
     <title>{html.escape(page_title)}</title>
     <meta name="description" content="{desc_attr}" />
+    <meta property="og:title" content="{html.escape(page_title)}" />
+    <meta property="og:description" content="{desc_attr}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FluxMQ" />
+    <meta property="og:image" content="https://fluxmq.absmach.eu/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://fluxmq.absmach.eu/assets/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="{site_root}assets/fluxmq-favicon.svg" />
     <link rel="preload" href="{site_root}assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="{site_root}assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />

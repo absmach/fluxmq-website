@@ -15,6 +15,14 @@
       content="Cloud-native, multi-protocol message broker in Go. Built for Kubernetes clusters and millions of concurrent connections."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fluxmq.absmach.eu/" />
+    <meta property="og:site_name" content="FluxMQ" />
+    <meta property="og:image" content="https://fluxmq.absmach.eu/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FluxMQ: Keep everything in motion. Multi-protocol message broker with its live management console." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://fluxmq.absmach.eu/assets/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="assets/fluxmq-favicon.svg" />
     <link
       rel="preload"
@@ -299,7 +307,8 @@
         </div>
       </div>
 
-      <section id="architecture" class="architecture container section">
+      <section id="architecture" class="architecture-band">
+        <div class="container section">
         <div class="section-heading">
           <div>
             <div class="eyebrow">CONNECTED BY DESIGN</div>
@@ -308,99 +317,175 @@
           <p>
             Devices speak MQTT. Services speak AMQP. Your browser speaks
             WebSocket. FluxMQ brings them together through a shared queue layer.
+            <a class="text-link" href="docs/architecture/overview/"
+              >Inside the architecture →</a
+            >
           </p>
         </div>
         <div class="architecture-panel">
-          <div
-            class="architecture-diagram"
-            aria-label="MQTT, AMQP, CoAP, WebSocket, and HTTP clients connect directly to built-in protocol listeners inside a single FluxMQ Go binary, sharing one queue manager and Ephemeral, Durable, and Stream queues."
-          >
-            <div class="diagram-label mono">YOUR APPLICATIONS &amp; DEVICES</div>
-            <div class="incoming-lanes" aria-hidden="true">
-              <div class="incoming-lane">
-                <span class="mono">Devices &amp; Edge</span>
-                <div class="lane-line"></div>
-              </div>
-              <div class="incoming-lane">
-                <span class="mono">Services &amp; Workers</span>
-                <div class="lane-line"></div>
-              </div>
-              <div class="incoming-lane">
-                <span class="mono">Constrained IoT</span>
-                <div class="lane-line"></div>
-              </div>
-              <div class="incoming-lane">
-                <span class="mono">Browsers &amp; Apps</span>
-                <div class="lane-line"></div>
-              </div>
-              <div class="incoming-lane">
-                <span class="mono">Webhooks &amp; APIs</span>
-                <div class="lane-line"></div>
-              </div>
-            </div>
-            <div class="binary-shell">
-              <div class="binary-header">
-                <div class="binary-identity">
-                  <img
-                    src="assets/fluxmq-symbol.svg"
-                    width="22"
-                    height="22"
-                    alt=""
-                  />
-                  <strong>FluxMQ</strong>
-                </div>
-                <span class="mono binary-badge">SINGLE GO BINARY</span>
-              </div>
-              <div class="protocol-handlers">
-                <div class="handler-box">
-                  <span class="handler-name">MQTT</span>
-                  <span class="mono handler-meta">3.1.1 / 5.0</span>
-                </div>
-                <div class="handler-box">
-                  <span class="handler-name">AMQP</span>
-                  <span class="mono handler-meta">0.9.1 / 1.0</span>
-                </div>
-                <div class="handler-box">
-                  <span class="handler-name">CoAP</span>
-                  <span class="mono handler-meta">UDP / DTLS</span>
-                </div>
-                <div class="handler-box">
-                  <span class="handler-name">WebSocket</span>
-                  <span class="mono handler-meta">WS / WSS</span>
-                </div>
-                <div class="handler-box">
-                  <span class="handler-name">HTTP</span>
-                  <span class="mono handler-meta">REST / Push</span>
-                </div>
-              </div>
-              <div class="shared-connector"></div>
-              <div class="queue-manager">
-                <img
-                  src="assets/fluxmq-symbol-dark.svg"
-                  width="28"
-                  height="28"
-                  alt=""
-                /><span>Shared queue manager</span
-                ><span class="mono queue-manager-note"
-                  >ROUTE · PERSIST · DELIVER</span
-                >
-              </div>
-              <div class="queue-outputs">
-                <span>Ephemeral</span><span>Durable</span><span>Stream</span>
-              </div>
-            </div>
-          </div>
-          <div class="architecture-note">
-            <span class="note-icon" aria-hidden="true">+</span>
-            <p>
-              One Go binary. Built-in protocol listeners over shared routing and
-              embedded storage. Choose delivery semantics by queue type,
-              regardless of how your clients connect.
-            </p>
-            <a href="docs/architecture/overview/"
-              >Inside the architecture</a
+          <div class="architecture-diagram">
+            <svg class="arch-flow" viewBox="0 0 1200 640" role="img" aria-labelledby="arch-flow-title">
+            <title id="arch-flow-title">MQTT, AMQP, CoAP, WebSocket and HTTP clients connect to built-in listeners in FluxMQ, which route every message through one shared queue manager into Ephemeral, Durable or Stream queues.</title>
+            <rect class="af-frame" x="40" y="196" width="1120" height="420" rx="16"/>
+            <image class="logo-light" href="assets/fluxmq-wordmark.svg" x="72" y="224" height="32" width="130"/>
+            <image class="logo-dark" href="assets/fluxmq-wordmark-dark.svg" x="72" y="224" height="32" width="130"/>
+            <path class="af-wire" d="M140,108 C140,228 600,246 600,356"/>
+            <path class="af-wire" d="M370,108 C370,228 600,246 600,356"/>
+            <path class="af-wire" d="M600,108 C600,228 600,246 600,356"/>
+            <path class="af-wire" d="M830,108 C830,228 600,246 600,356"/>
+            <path class="af-wire" d="M1060,108 C1060,228 600,246 600,356"/>
+            <path class="af-wire" d="M600,420 C600,460 330,440 330,484"/>
+            <path class="af-wire" d="M600,420 C600,460 600,440 600,484"/>
+            <path class="af-wire" d="M600,420 C600,460 870,440 870,484"/>
+            <circle class="af-port" cx="245.2" cy="196" r="5"/>
+            <circle class="af-port" cx="422.6" cy="196" r="5"/>
+            <circle class="af-port" cx="600.0" cy="196" r="5"/>
+            <circle class="af-port" cx="777.4" cy="196" r="5"/>
+            <circle class="af-port" cx="954.8" cy="196" r="5"/>
+            <g class="af-packets">
+            <circle class="af-packet af-q0" r="6" opacity="0"><animateMotion dur="5.0s" begin="0.0s" repeatCount="indefinite" path="M140,108 C140,228 600,246 600,356 L600,420 C600,460 330,440 330,484"/><animate attributeName="opacity" dur="5.0s" begin="0.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q1" r="6" opacity="0"><animateMotion dur="5.0s" begin="0.5s" repeatCount="indefinite" path="M370,108 C370,228 600,246 600,356 L600,420 C600,460 600,440 600,484"/><animate attributeName="opacity" dur="5.0s" begin="0.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q0" r="6" opacity="0"><animateMotion dur="5.0s" begin="1.0s" repeatCount="indefinite" path="M600,108 C600,228 600,246 600,356 L600,420 C600,460 330,440 330,484"/><animate attributeName="opacity" dur="5.0s" begin="1.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q2" r="6" opacity="0"><animateMotion dur="5.0s" begin="1.5s" repeatCount="indefinite" path="M830,108 C830,228 600,246 600,356 L600,420 C600,460 870,440 870,484"/><animate attributeName="opacity" dur="5.0s" begin="1.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q1" r="6" opacity="0"><animateMotion dur="5.0s" begin="2.0s" repeatCount="indefinite" path="M1060,108 C1060,228 600,246 600,356 L600,420 C600,460 600,440 600,484"/><animate attributeName="opacity" dur="5.0s" begin="2.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q1" r="6" opacity="0"><animateMotion dur="5.0s" begin="2.5s" repeatCount="indefinite" path="M140,108 C140,228 600,246 600,356 L600,420 C600,460 600,440 600,484"/><animate attributeName="opacity" dur="5.0s" begin="2.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q2" r="6" opacity="0"><animateMotion dur="5.0s" begin="3.0s" repeatCount="indefinite" path="M370,108 C370,228 600,246 600,356 L600,420 C600,460 870,440 870,484"/><animate attributeName="opacity" dur="5.0s" begin="3.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q1" r="6" opacity="0"><animateMotion dur="5.0s" begin="3.5s" repeatCount="indefinite" path="M600,108 C600,228 600,246 600,356 L600,420 C600,460 600,440 600,484"/><animate attributeName="opacity" dur="5.0s" begin="3.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q0" r="6" opacity="0"><animateMotion dur="5.0s" begin="4.0s" repeatCount="indefinite" path="M830,108 C830,228 600,246 600,356 L600,420 C600,460 330,440 330,484"/><animate attributeName="opacity" dur="5.0s" begin="4.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            <circle class="af-packet af-q2" r="6" opacity="0"><animateMotion dur="5.0s" begin="4.5s" repeatCount="indefinite" path="M1060,108 C1060,228 600,246 600,356 L600,420 C600,460 870,440 870,484"/><animate attributeName="opacity" dur="5.0s" begin="4.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.9;1"/></circle>
+            </g>
+            <rect class="af-card" x="42.0" y="24" width="196" height="84" rx="10"/>
+            <text class="af-proto" x="140" y="62" text-anchor="middle">MQTT</text>
+            <text class="af-sub" x="140" y="86" text-anchor="middle">Devices &amp; edge</text>
+            <rect class="af-card" x="272.0" y="24" width="196" height="84" rx="10"/>
+            <text class="af-proto" x="370" y="62" text-anchor="middle">AMQP</text>
+            <text class="af-sub" x="370" y="86" text-anchor="middle">Services &amp; workers</text>
+            <rect class="af-card" x="502.0" y="24" width="196" height="84" rx="10"/>
+            <text class="af-proto" x="600" y="62" text-anchor="middle">CoAP</text>
+            <text class="af-sub" x="600" y="86" text-anchor="middle">Constrained IoT</text>
+            <rect class="af-card" x="732.0" y="24" width="196" height="84" rx="10"/>
+            <text class="af-proto" x="830" y="62" text-anchor="middle">WebSocket</text>
+            <text class="af-sub" x="830" y="86" text-anchor="middle">Browsers &amp; apps</text>
+            <rect class="af-card" x="962.0" y="24" width="196" height="84" rx="10"/>
+            <text class="af-proto" x="1060" y="62" text-anchor="middle">HTTP</text>
+            <text class="af-sub" x="1060" y="86" text-anchor="middle">Webhooks &amp; APIs</text>
+            <rect class="af-manager" x="290" y="356" width="620" height="64" rx="10"/>
+            <g class="af-manager-icon" transform="translate(318 377.0)"><rect x="0" y="1" width="22" height="5" rx="1.2"/><rect x="0" y="8.5" width="22" height="5" rx="1.2"/><rect x="0" y="16" width="22" height="5" rx="1.2"/></g>
+            <text class="af-manager-title" x="356" y="395.0">Shared queue manager</text>
+            <text class="af-manager-note" x="882" y="393.0" text-anchor="end">ROUTE · PERSIST · DELIVER</text>
+            <rect class="af-queue" x="214.0" y="484" width="232" height="92" rx="10"/>
+            <text class="af-queue-title" x="330" y="522" text-anchor="middle">Ephemeral</text>
+            <text class="af-sub" x="330" y="548" text-anchor="middle">In-memory, fire and forget</text>
+            <rect class="af-queue" x="484.0" y="484" width="232" height="92" rx="10"/>
+            <text class="af-queue-title" x="600" y="522" text-anchor="middle">Durable</text>
+            <text class="af-sub" x="600" y="548" text-anchor="middle">Acked, retried, redelivered</text>
+            <rect class="af-queue" x="754.0" y="484" width="232" height="92" rx="10"/>
+            <text class="af-queue-title" x="870" y="522" text-anchor="middle">Stream</text>
+            <text class="af-sub" x="870" y="548" text-anchor="middle">Append-only log with replay</text>
+            </svg>
+            <button
+              id="arch-play"
+              class="console-play arch-play"
+              type="button"
+              aria-label="Pause message animation"
+              aria-pressed="false"
             >
+              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 3.5v9M11 3.5v9" />
+              </svg>
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5.5 3.5v9l7-4.5z" />
+              </svg>
+            </button>
+            <div
+              class="arch-compact"
+              aria-label="MQTT, AMQP, CoAP, WebSocket, and HTTP clients connect directly to built-in protocol listeners inside a single FluxMQ Go binary, sharing one queue manager and Ephemeral, Durable, and Stream queues."
+            >
+              <div class="diagram-label mono">YOUR APPLICATIONS &amp; DEVICES</div>
+              <div class="incoming-lanes" aria-hidden="true">
+                <div class="incoming-lane">
+                  <span class="mono">Devices &amp; Edge</span>
+                  <div class="lane-line"></div>
+                </div>
+                <div class="incoming-lane">
+                  <span class="mono">Services &amp; Workers</span>
+                  <div class="lane-line"></div>
+                </div>
+                <div class="incoming-lane">
+                  <span class="mono">Constrained IoT</span>
+                  <div class="lane-line"></div>
+                </div>
+                <div class="incoming-lane">
+                  <span class="mono">Browsers &amp; Apps</span>
+                  <div class="lane-line"></div>
+                </div>
+                <div class="incoming-lane">
+                  <span class="mono">Webhooks &amp; APIs</span>
+                  <div class="lane-line"></div>
+                </div>
+              </div>
+              <div class="binary-shell">
+                <div class="binary-header">
+                  <div class="binary-identity">
+                    <img
+                      class="logo-light"
+                      src="assets/fluxmq-wordmark.svg"
+                      alt="FluxMQ"
+                      width="146"
+                      height="36"
+                    /><img
+                      class="logo-dark"
+                      src="assets/fluxmq-wordmark-dark.svg"
+                      alt="FluxMQ"
+                      width="146"
+                      height="36"
+                    />
+                  </div>
+                </div>
+                <div class="protocol-handlers">
+                  <div class="handler-box">
+                    <span class="handler-name">MQTT</span>
+                    <span class="mono handler-meta">3.1.1 / 5.0</span>
+                  </div>
+                  <div class="handler-box">
+                    <span class="handler-name">AMQP</span>
+                    <span class="mono handler-meta">0.9.1 / 1.0</span>
+                  </div>
+                  <div class="handler-box">
+                    <span class="handler-name">CoAP</span>
+                    <span class="mono handler-meta">UDP / DTLS</span>
+                  </div>
+                  <div class="handler-box">
+                    <span class="handler-name">WebSocket</span>
+                    <span class="mono handler-meta">WS / WSS</span>
+                  </div>
+                  <div class="handler-box">
+                    <span class="handler-name">HTTP</span>
+                    <span class="mono handler-meta">REST / Push</span>
+                  </div>
+                </div>
+                <div class="shared-connector"></div>
+                <div class="queue-manager">
+                  <svg
+                    class="queue-manager-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="4" rx="1" />
+                    <rect x="3" y="10" width="18" height="4" rx="1" />
+                    <rect x="3" y="16" width="18" height="4" rx="1" /></svg
+                  ><span>Shared queue manager</span
+                  ><span class="mono queue-manager-note"
+                    >ROUTE · PERSIST · DELIVER</span
+                  >
+                </div>
+                <div class="queue-outputs">
+                  <span>Ephemeral</span><span>Durable</span><span>Stream</span>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -474,9 +559,25 @@
                   Cluster nodes
                 </button>
               </div>
-              <span class="console-live-pill mono"
-                ><i></i>LIVE 3-NODE CAPTURE</span
-              >
+              <div class="console-meta">
+                <span class="console-live-pill mono"
+                  ><i></i>LIVE 3-NODE CAPTURE</span
+                >
+                <button
+                  id="console-play"
+                  class="console-play"
+                  type="button"
+                  aria-label="Pause screenshot tour"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M5 3.5v9M11 3.5v9" />
+                  </svg>
+                  <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M5.5 3.5v9l7-4.5z" />
+                  </svg>
+                </button>
+              </div>
             </div>
             <div
               id="console-stage"

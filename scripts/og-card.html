@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+  Source for dist/assets/og-image.png (the 1200x630 social preview card).
+  Re-render with:
+    google-chrome-stable --headless=new --hide-scrollbars --window-size=1200,630 \
+      --allow-file-access-from-files --virtual-time-budget=3000 \
+      --screenshot=dist/assets/og-image.png "file://$PWD/scripts/og-card.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("../dist/assets/space-grotesk-latin.woff2") format("woff2");
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("../dist/assets/inter-latin.woff2") format("woff2");
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("../dist/assets/jetbrains-mono-latin.woff2") format("woff2");
+        font-weight: 300 700;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background:
+          radial-gradient(
+            ellipse 60% 70% at 88% 40%,
+            #385fd066 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 60% at 0% 100%,
+            #7ea3ff1f 0%,
+            transparent 70%
+          ),
+          #090e1a;
+        color: #eef2fb;
+        font-family: Inter, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(#ffffff08 1px, transparent 1px),
+          linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+      }
+      .copy {
+        position: absolute;
+        left: 72px;
+        top: 64px;
+        width: 620px;
+      }
+      .logo {
+        height: 44px;
+        display: block;
+      }
+      h1 {
+        margin-top: 84px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+        font-size: 70px;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+      h1 em {
+        font-style: normal;
+        color: #7ea3ff;
+      }
+      p {
+        margin-top: 26px;
+        font-size: 24px;
+        line-height: 1.4;
+        color: #9aa8c4;
+      }
+      .protocols {
+        position: absolute;
+        left: 72px;
+        bottom: 60px;
+        display: flex;
+        gap: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 17px;
+        letter-spacing: 0.02em;
+      }
+      .protocols span {
+        padding: 8px 14px;
+        border: 1px solid #2d3f66;
+        border-radius: 8px;
+        background: #0f172acc;
+        color: #cdd8ee;
+      }
+      .shot {
+        position: absolute;
+        left: 690px;
+        top: 96px;
+        width: 760px;
+        border-radius: 14px;
+        border: 1px solid #2d3f66;
+        box-shadow:
+          0 40px 80px #00000080,
+          0 0 0 8px #7ea3ff0f;
+        transform: perspective(1600px) rotateY(-14deg) rotateX(4deg);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <img
+        class="logo"
+        src="../dist/assets/fluxmq-wordmark-dark.svg"
+        alt="FluxMQ"
+      />
+      <h1>Keep everything<br />in <em>motion.</em></h1>
+      <p>Cloud-native, multi-protocol message broker.<br />One Go binary to Kubernetes scale.</p>
+    </div>
+    <div class="protocols">
+      <span>MQTT</span><span>AMQP</span><span>CoAP</span><span>HTTP</span
+      ><span>WebSocket</span>
+    </div>
+    <img
+      class="shot"
+      src="../dist/assets/screens/console-protocols.png"
+      alt=""
+    />
+  </body>
+</html>

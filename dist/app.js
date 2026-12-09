@@ -411,16 +411,106 @@ const consoleScreens = {
     alt: "FluxMQ cluster nodes inventory showing fluxmq-0 as embedded etcd leader alongside healthy peers fluxmq-1 and fluxmq-2 with per-node throughput.",
   },
 };
+// Console screenshot tour: every capture is stacked in the viewport and the
+// tour advances on its own. The active tab's progress bar is a CSS animation;
+// its `animationend` drives the next slide, so pausing the animation
+// (off-screen, hidden browser tab, pause button) pauses the tour too.
+const consoleFrame = document.querySelector(".console-frame");
 const consoleImg = document.querySelector("#console-image");
 const consoleStage = document.querySelector("#console-stage");
-if (consoleImg && consoleStage) {
-  bindTabs('.console-tabs [role="tab"]', (tab) => {
-    const view = consoleScreens[tab.dataset.screen];
+if (consoleFrame && consoleImg && consoleStage) {
+  const viewport = consoleImg.parentElement;
+  const tabs = [...document.querySelectorAll('.console-tabs [role="tab"]')];
+  const playBtn = document.querySelector("#console-play");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const slides = {};
+  tabs.forEach((tab) => {
+    const key = tab.dataset.screen;
+    const view = consoleScreens[key];
+    if (!view) return;
+    let img = consoleImg;
+    if (!consoleImg.src.endsWith(view.src)) {
+      img = document.createElement("img");
+      img.src = view.src;
+      img.width = 1440;
+      img.height = 920;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = "";
+      viewport.append(img);
+    }
+    img.classList.add("console-slide");
+    slides[key] = img;
+  });
+
+  const show = (tab) => {
+    const key = tab.dataset.screen;
+    const view = consoleScreens[key];
     if (!view) return;
     consoleStage.setAttribute("aria-labelledby", tab.id);
-    consoleImg.src = view.src;
-    consoleImg.alt = view.alt;
+    Object.entries(slides).forEach(([k, img]) => {
+      const active = k === key;
+      img.classList.toggle("is-active", active);
+      img.alt = active ? view.alt : "";
+      img.setAttribute("aria-hidden", String(!active));
+    });
+  };
+
+  bindTabs('.console-tabs [role="tab"]', show);
+  show(tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]);
+
+  const next = () => {
+    const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+    const tab = tabs[(i + 1) % tabs.length];
+    tabs.forEach((t) => {
+      t.setAttribute("aria-selected", String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+    });
+    show(tab);
+  };
+
+  tabs.forEach((tab) =>
+    tab.addEventListener("animationend", (event) => {
+      if (event.animationName === "console-progress") next();
+    }),
+  );
+
+  let userPaused = false;
+  let offscreen = false;
+  const sync = () => {
+    const autoplay = !reducedMotion.matches;
+    consoleFrame.classList.toggle("is-touring", autoplay);
+    consoleFrame.classList.toggle(
+      "is-paused",
+      userPaused || offscreen || document.hidden,
+    );
+    if (playBtn) {
+      playBtn.hidden = !autoplay;
+      playBtn.setAttribute("aria-pressed", String(userPaused));
+      playBtn.setAttribute(
+        "aria-label",
+        userPaused ? "Play screenshot tour" : "Pause screenshot tour",
+      );
+    }
+  };
+
+  playBtn?.addEventListener("click", () => {
+    userPaused = !userPaused;
+    sync();
   });
+  document.addEventListener("visibilitychange", sync);
+  reducedMotion.addEventListener?.("change", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entry]) => {
+        offscreen = !entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.35 },
+    ).observe(consoleFrame);
+  }
+  sync();
 }
 
 bindTabs('.code-tabs [role="tab"]', (tab) => {
@@ -469,4 +559,35 @@ if (copyButton) {
       label.textContent = "Copy commands";
     }, 2500);
   });
+}
+
+// Architecture flow: SMIL message packets. Pause button + pause off-screen.
+const archFlow = document.querySelector(".arch-flow");
+const archPlay = document.querySelector("#arch-play");
+if (archFlow && typeof archFlow.pauseAnimations === "function") {
+  let archUserPaused = false;
+  let archOffscreen = false;
+  const syncArch = () => {
+    if (archUserPaused || archOffscreen || document.hidden)
+      archFlow.pauseAnimations();
+    else archFlow.unpauseAnimations();
+    if (archPlay) {
+      archPlay.setAttribute("aria-pressed", String(archUserPaused));
+      archPlay.setAttribute(
+        "aria-label",
+        archUserPaused ? "Play message animation" : "Pause message animation",
+      );
+    }
+  };
+  archPlay?.addEventListener("click", () => {
+    archUserPaused = !archUserPaused;
+    syncArch();
+  });
+  document.addEventListener("visibilitychange", syncArch);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      archOffscreen = !entry.isIntersecting;
+      syncArch();
+    }).observe(archFlow);
+  }
 }

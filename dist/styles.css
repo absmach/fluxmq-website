@@ -648,6 +648,14 @@ h3 {
   max-width: 640px;
   position: relative;
 }
+.queue-manager-icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
 .queue-manager-note {
   font-size: 10px;
   margin-left: auto;
@@ -2694,6 +2702,10 @@ pre {
   font-weight: 600;
   letter-spacing: -0.3px;
 }
+.binary-identity img {
+  height: 36px;
+  width: auto;
+}
 .binary-badge {
   font-size: 0.75rem;
   letter-spacing: 0.9px;
@@ -3181,8 +3193,6 @@ pre {
   border-color: var(--line-strong);
   border-radius: 6px;
   background-color: #f6f9fe;
-  background-image: radial-gradient(#cbd5ea 1px, transparent 1px);
-  background-size: 20px 20px;
 }
 .binary-shell {
   border-radius: 6px;
@@ -3340,11 +3350,96 @@ pre {
   position: relative;
 }
 .console-viewport img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  transition: opacity 0.18s ease;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.console-viewport img.is-active {
+  opacity: 1;
+}
+
+/* Screenshot tour: progress bar on the active tab drives the slideshow */
+.console-frame {
+  --tour-step: 6s;
+}
+.console-tabs button {
+  position: relative;
+  overflow: hidden;
+}
+.console-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.console-frame.is-touring .console-tabs button[aria-selected="true"]::after {
+  animation: console-progress var(--tour-step) linear forwards;
+}
+.console-stage:focus-visible {
+  outline-offset: -3px;
+}
+.console-frame.is-paused .console-tabs button::after {
+  animation-play-state: paused;
+}
+@keyframes console-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+.console-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.console-play {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  transition:
+    color 0.16s,
+    border-color 0.16s;
+}
+.console-play:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.console-play[hidden] {
+  display: none;
+}
+.console-play svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.console-play .icon-play {
+  fill: currentColor;
+  display: none;
+}
+.console-play[aria-pressed="true"] .icon-play {
+  display: block;
+}
+.console-play[aria-pressed="true"] .icon-pause {
+  display: none;
 }
 @media (max-width: 600px) {
   .console-toolbar {
@@ -5765,4 +5860,188 @@ html[data-theme="dark"] .api-status.is-err {
   background: #2e1418;
   color: #fca5a5;
   border-color: #662730;
+}
+
+/* ==========================================================================
+   Architecture band: always-dark section with the animated flow diagram
+   (SVG on desktop, compact HTML layout on phones)
+   ========================================================================== */
+.architecture-band {
+  /* Local dark tokens so everything inside reads correctly in both themes */
+  --ink: #eef2fb;
+  --muted: #9aa8c4;
+  --line: #1f2c48;
+  --line-strong: #2d3f66;
+  --blue: #7ea3ff;
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 62%, #385fd033 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 100% 0%, #7ea3ff14 0%, transparent 70%),
+    #0b1222;
+}
+.architecture-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 20%, transparent 75%);
+}
+.architecture-band > .container {
+  position: relative;
+}
+.architecture-band .eyebrow {
+  color: #97b1ff;
+}
+.architecture-band .section-heading > p {
+  color: var(--muted);
+}
+.architecture-band .section-heading .text-link {
+  display: block;
+  width: max-content;
+  margin-top: 14px;
+  color: #a4bbff;
+}
+.architecture-band .logo-light {
+  display: none;
+}
+.architecture-band .logo-dark {
+  display: block;
+}
+.architecture-band .architecture-panel {
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.architecture-band .architecture-diagram {
+  position: relative;
+  padding: 8px 0 0;
+}
+.arch-flow {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.arch-compact {
+  display: none;
+}
+.arch-play {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.af-frame {
+  fill: #0f1a31cc;
+  stroke: #2d4373;
+  stroke-width: 1.5;
+}
+.af-wire {
+  fill: none;
+  stroke: #2f4778;
+  stroke-width: 1.5;
+}
+.af-port {
+  fill: #0b1222;
+  stroke: #7ea3ff;
+  stroke-width: 2;
+}
+.af-card,
+.af-queue {
+  fill: #111c35;
+  stroke: #2a3c66;
+}
+.af-proto,
+.af-queue-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  fill: #eef2fb;
+}
+.af-sub {
+  font-family: var(--sans);
+  font-size: 14px;
+  fill: #9aa8c4;
+}
+.af-manager {
+  fill: #385fd0;
+}
+.af-manager-icon rect {
+  fill: none;
+  stroke: #cfdcff;
+  stroke-width: 1.6;
+}
+.af-manager-title {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 19px;
+  fill: #fff;
+}
+.af-manager-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  fill: #c9d7ff;
+}
+.af-packet {
+  fill: #9bb8ff;
+  stroke: #0b1222;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px #7ea3ffaa);
+}
+/* Compact (phone) layout inside the dark band */
+.architecture-band .diagram-label,
+.architecture-band .incoming-lane span,
+.architecture-band .handler-meta,
+.architecture-band .queue-outputs {
+  color: #8fa1c4;
+}
+.architecture-band .lane-line,
+.architecture-band .incoming-lane .lane-line,
+.architecture-band .queue-outputs > span:before,
+.architecture-band .binary-shell:before,
+.architecture-band .handler-box:nth-child(2)::after,
+.architecture-band .handler-box:nth-child(4)::after,
+.architecture-band .binary-shell .shared-connector:before {
+  background: #3b5285;
+}
+.architecture-band .binary-shell {
+  background: #111b30;
+  border-color: #3d5896;
+  box-shadow: 0 14px 36px #00000050;
+}
+.architecture-band .binary-header {
+  border-bottom-color: #263659;
+}
+.architecture-band .handler-box {
+  background: #0c1324;
+  border-color: #273759;
+}
+.architecture-band .binary-shell .shared-connector {
+  border-color: #3d5896;
+}
+.architecture-band .queue-manager {
+  background: #385fd0;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .af-packets,
+  .arch-play {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .arch-flow,
+  .arch-play {
+    display: none;
+  }
+  .arch-compact {
+    display: block;
+  }
 }
