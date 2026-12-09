@@ -86,6 +86,8 @@ const flowVisual = document.querySelector(".flow-visual");
 if (motionButton && flowVisual) {
   motionButton.addEventListener("click", () => {
     const paused = flowVisual.classList.toggle("motion-paused");
+    const scene = flowVisual.querySelector(".motion-svg");
+    if (scene) paused ? scene.pauseAnimations() : scene.unpauseAnimations();
     motionButton.setAttribute("aria-pressed", String(paused));
     motionButton.setAttribute(
       "aria-label",
@@ -589,5 +591,119 @@ if (archFlow && typeof archFlow.pauseAnimations === "function") {
       archOffscreen = !entry.isIntersecting;
       syncArch();
     }).observe(archFlow);
+  }
+}
+
+// Illustrated cards: pause SVG animations while they are off-screen.
+if ("IntersectionObserver" in window) {
+  document.querySelectorAll(".motion-svg").forEach((svg) => {
+    if (typeof svg.pauseAnimations !== "function") return;
+    new IntersectionObserver(([entry]) => {
+      // a scene the visitor paused stays paused when it scrolls back in
+      if (entry.isIntersecting && !svg.closest(".motion-paused")) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }).observe(svg);
+  });
+}
+
+// Hero terminal: publish over MQTT and HTTP, receive over MQTT and AMQP 0.9.1.
+// Commands and ports follow the docs (MQTT 1883, HTTP bridge 8080, AMQP 0.9.1 5682).
+const term = document.querySelector(".term");
+if (term) {
+  const host = term.closest(".flow-visual");
+  const panes = {};
+  term.querySelectorAll("[data-pane]").forEach((el) => (panes[el.dataset.pane] = el));
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const paint = (cmd) =>
+    cmd
+      .split(/( +)/)
+      .map((tok, i) => {
+        if (!tok.trim()) return tok;
+        if (i === 0) return `<b class="t-cmd">${esc(tok)}</b>`;
+        if (tok.startsWith("-")) return `<span class="t-flag">${esc(tok)}</span>`;
+        if (/^['"{]/.test(tok)) return `<span class="t-str">${esc(tok)}</span>`;
+        return esc(tok);
+      })
+      .join("");
+  // Drop the oldest lines until everything (wrapped lines included) fits the pane.
+  // Content is bottom-anchored, so overflow goes upward where scrollHeight can't see it.
+  const fit = (pane) => {
+    const p = panes[pane];
+    const cs = getComputedStyle(p);
+    const room = p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const used = () => [...p.children].reduce((h, c) => h + c.offsetHeight, 0);
+    while (p.children.length > 1 && used() > room + 1) p.firstElementChild.remove();
+  };
+  const line = (pane, html, cls = "") => {
+    const el = document.createElement("span");
+    el.className = `t-line ${cls}`;
+    el.innerHTML = html;
+    panes[pane].append(el);
+    fit(pane);
+    return el;
+  };
+  const reset = () => {
+    Object.values(panes).forEach((p) => (p.textContent = ""));
+    line("sub", `<span class="t-prompt">$</span> ${paint("mosquitto_sub -p 1883 -t 'sensors/#' -v")}`);
+    line("amqp", `<span class="t-prompt">$</span> ${paint("./worker --amqp localhost:5682")}`);
+    line("amqp", `<span class="t-dim">consuming $queue/orders/# · group workers</span>`);
+  };
+  const rounds = [
+    ["22.5", "21.8", "MjEuOA==", "1042"],
+    ["22.7", "21.9", "MjEuOQ==", "1043"],
+    ["22.6", "22.0", "MjIuMA==", "1044"],
+  ];
+  const script = ([mqttVal, httpVal, httpB64, order]) => [
+    { cmd: `mosquitto_pub -p 1883 -t sensors/zone-1/temp -m ${mqttVal}`,
+      out: ["sub", `sensors/zone-1/temp <b>${mqttVal}</b><em>mqtt</em>`] },
+    { cmd: `curl -sX POST localhost:8080/publish -d '{"topic":"sensors/zone-2/temp","payload":"${httpB64}"}'`,
+      out: ["sub", `sensors/zone-2/temp <b>${httpVal}</b><em>http</em>`] },
+    { cmd: `mosquitto_pub -p 1883 -q 1 -t '$queue/orders' -m order-${order}`,
+      out: ["amqp", `← order-${order} <b>ack</b><em>mqtt → amqp</em>`] },
+  ];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let visible = true;
+  const halted = () => !visible || document.hidden || host.classList.contains("motion-paused");
+  const wait = async (ms) => {
+    for (let t = 0; t < ms; t += 50) {
+      await sleep(Math.min(50, ms - t));
+      while (halted()) await sleep(200);
+    }
+  };
+  const staticState = () => {
+    reset();
+    script(rounds[0]).forEach(({ cmd, out }) => {
+      line("pub", `<span class="t-prompt">$</span> ${paint(cmd)}`);
+      line(out[0], out[1]);
+    });
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    staticState();
+  } else {
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(term);
+    (async () => {
+      staticState(); // open on a finished round, so the panes are never empty
+      await wait(1600);
+      for (let n = 1; ; n++) {
+        for (const { cmd, out } of script(rounds[n % rounds.length])) {
+          const el = line("pub", `<span class="t-prompt">$</span> <span class="t-typed"></span><i class="t-caret"></i>`);
+          const typed = el.querySelector(".t-typed");
+          const speed = cmd.length > 60 ? 14 : 24;
+          for (let i = 1; i <= cmd.length; i++) {
+            typed.textContent = cmd.slice(0, i);
+            if (i % 8 === 0) fit("pub");
+            await wait(speed);
+          }
+          await wait(380);
+          el.innerHTML = `<span class="t-prompt">$</span> ${paint(cmd)}`;
+          fit("pub");
+          await wait(260);
+          line(out[0], out[1], "t-new");
+          await wait(1500);
+        }
+        await wait(900);
+      }
+    })();
   }
 }

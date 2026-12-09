@@ -117,110 +117,50 @@
           </div>
           <h1>Keep everything<br />in <em>motion.</em></h1>
           <p class="hero-description">
-            Built in Go for cloud-native scale. Run one binary at the edge or
-            cluster across Kubernetes to handle millions of concurrent
-            connections.
+            One open-source broker for MQTT, AMQP, CoAP, HTTP, and WebSocket,
+            with durable shared queues underneath. Run a single Go binary at
+            the edge, or cluster it on Kubernetes for millions of connections.
           </p>
           <div class="hero-actions">
             <a class="button" href="#start">Start building</a
             ><a
-              class="button button-outline"
-              href="docs/"
-              >Explore the docs</a
+              class="button button-outline button-gh"
+              href="https://github.com/absmach/fluxmq"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>View on GitHub</a
             >
           </div>
-          <p class="hero-note mono">
-            Apache 2.0 · Written in Go · Single binary
-          </p>
         </div>
         <div
-          class="flow-visual"
-          role="group"
-          aria-label="Illustration of MQTT, AMQP, CoAP, WebSocket, and HTTP messages flowing through FluxMQ to devices, services, and analytics."
+          class="flow-visual has-term"
+          role="img"
+          aria-label="Terminal demo: a message published over MQTT and another over HTTP both reach an MQTT subscriber, and an MQTT publish to a durable queue is consumed by an AMQP 0.9.1 worker."
         >
           <div class="visual-grid"></div>
-          <svg
-            class="flow-lines"
-            viewBox="0 0 580 510"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient
-                id="line"
-                x1="0"
-                y1="0"
-                x2="580"
-                y2="0"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stop-color="#385fd0" stop-opacity=".08" />
-                <stop offset=".5" stop-color="#385fd0" stop-opacity=".6" />
-                <stop offset="1" stop-color="#385fd0" stop-opacity=".08" />
-              </linearGradient>
-            </defs>
-            <g stroke="url(#line)" stroke-width="1.5">
-              <path
-                d="M0 132H142Q172 132 187 158L221 216Q237 244 262 244H310"
-              />
-              <path d="M0 244H310" />
-              <path
-                d="M0 356H142Q172 356 187 330L221 272Q237 244 262 244H310"
-              />
-              <path
-                d="M310 244H358Q383 244 399 216L433 158Q448 132 478 132H580"
-              />
-              <path d="M310 244H580" />
-              <path
-                d="M310 244H358Q383 244 399 272L433 330Q448 356 478 356H580"
-              />
-            </g>
-            <g fill="#385fd0">
-              <rect class="packet packet-a" width="13" height="5" rx="2" />
-              <rect class="packet packet-b" width="13" height="5" rx="2" />
-              <rect class="packet packet-c" width="13" height="5" rx="2" />
-              <rect class="packet packet-d" width="13" height="5" rx="2" />
-              <rect class="packet packet-e" width="13" height="5" rx="2" />
-            </g>
-          </svg>
-          <div class="protocol-tag tag-mqtt">
-            <span class="tag-icon">◉</span> MQTT <small>3.1.1 / 5.0</small>
+          <div class="term" aria-hidden="true">
+            <div class="term-bar">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span class="term-title">fluxmq — one broker, every protocol</span>
+            </div>
+            <div class="term-grid">
+              <section class="term-pane pane-pub">
+                <header><b>publish</b><span>MQTT :1883 · HTTP :8080</span></header>
+                <pre class="term-body" data-pane="pub"></pre>
+              </section>
+              <section class="term-pane pane-sub">
+                <header><b>subscribe</b><span>MQTT :1883</span></header>
+                <pre class="term-body" data-pane="sub"></pre>
+              </section>
+              <section class="term-pane pane-amqp">
+                <header><b>consume</b><span>AMQP 0.9.1 :5682</span></header>
+                <pre class="term-body" data-pane="amqp"></pre>
+              </section>
+            </div>
           </div>
-          <div class="protocol-tag tag-amqp">
-            <span class="tag-icon">≋</span> AMQP <small>0.9.1 / 1.0</small>
-          </div>
-          <div class="protocol-tag tag-http">
-            <span class="tag-icon">⌁</span> CoAP · HTTP · WS
-          </div>
-          <div class="broker-core">
+          <div class="term-badge">
             <div class="core-back"></div>
             <div class="core-front">
-              <img
-                src="assets/fluxmq-symbol.svg"
-                width="84"
-                height="84"
-                alt=""
-              />
+              <img src="assets/fluxmq-symbol.svg" width="44" height="44" alt="" />
             </div>
-            <span class="core-label mono">FluxMQ</span>
-          </div>
-          <div class="destination dest-a">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="7" y="4" width="10" height="16" rx="2" />
-              <path d="M10 7h4M11 17h2" />
-            </svg>
-          </div>
-          <div class="destination dest-b">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="4" y="4" width="16" height="6" rx="1" />
-              <rect x="4" y="14" width="16" height="6" rx="1" />
-              <path d="M7 7h1m-1 10h1m3-10h6m-6 10h6" />
-            </svg>
-          </div>
-          <div class="destination dest-c">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 19V9m5 10V4m6 15v-7m5 7V7" />
-            </svg>
           </div>
           <div class="visual-footer">
             <button
@@ -785,83 +725,150 @@
           </p>
         </div>
         <div class="bento-grid">
-          <a class="bento-card" href="capabilities/">
-            <div class="bento-art bento-art-k8s" aria-hidden="true">
-              <div class="bento-art-bar mono">
-                <span>STATEFULSET · 3 NODES</span>
-                <span class="bento-chip">EMBEDDED ETCD</span>
-              </div>
-              <div class="mini-pods">
-                <div class="mini-pod is-leader">
-                  <span class="pod-dot"></span>
-                  <strong class="mono">fluxmq-0</strong>
-                  <span class="mono pod-tag">LEADER</span>
-                </div>
-                <span class="mini-link mono">⇄</span>
-                <div class="mini-pod">
-                  <span class="pod-dot"></span>
-                  <strong class="mono">fluxmq-1</strong>
-                  <span class="mono pod-tag">PEER</span>
-                </div>
-                <span class="mini-link mono">⇄</span>
-                <div class="mini-pod">
-                  <span class="pod-dot"></span>
-                  <strong class="mono">fluxmq-2</strong>
-                  <span class="mono pod-tag">PEER</span>
-                </div>
-              </div>
-              <div class="bento-art-foot mono">
-                <span>BadgerDB storage</span>
-                <span>mTLS gRPC routing</span>
-                <span>Auto takeover</span>
+          <div class="bento-card">
+            <div class="bento-art bento-art-cluster" aria-hidden="true">
+              <div class="bx-stage">
+                <svg class="bx-svg motion-svg" viewBox="0 0 600 340" aria-hidden="true">
+              
+                  <defs>
+                    <pattern id="bxc-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path class="bx-grid" d="M24 0H0V24" fill="none"/>
+                    </pattern>
+                    <radialGradient id="bxc-fade" cx="50%" cy="52%" r="60%">
+                      <stop offset="0" stop-color="#fff"/>
+                      <stop offset=".55" stop-color="#fff" stop-opacity=".6"/>
+                      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </radialGradient>
+                    <mask id="bxc-mask"><rect width="600" height="340" fill="url(#bxc-fade)"/></mask>
+                    <radialGradient id="bxc-glow">
+                      <stop offset="0" class="bx-glow-a"/>
+                      <stop offset="1" class="bx-glow-b"/>
+                    </radialGradient>
+                    <linearGradient id="bxc-tile" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset=".2" class="bx-tile-a"/>
+                      <stop offset="1" class="bx-tile-b"/>
+                    </linearGradient>
+                    <filter id="bxc-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feDropShadow dx="0" dy="12" stdDeviation="12" class="bx-shadow"/>
+                    </filter>
+                  </defs>
+                  <rect width="600" height="340" fill="url(#bxc-grid)" mask="url(#bxc-mask)"/>
+                  <circle cx="300" cy="112" r="120" fill="url(#bxc-glow)"><animate attributeName="opacity" values=".65;1;.65" dur="4s" repeatCount="indefinite"/></circle>
+                  <g class="bx-wire"><path id="bxc-ab" d="M300,112 Q212,150 176,238"/><path id="bxc-ac" d="M300,112 Q388,150 424,238"/><path id="bxc-bc" d="M176,238 Q300,298 424,238"/></g>
+                  <g class="bx-packets">
+                    <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#bxc-ab"/></animateMotion></rect>
+                    <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.9s"/><animateMotion dur="3.2s" begin="0.9s" repeatCount="indefinite" rotate="auto"><mpath href="#bxc-bc"/></animateMotion></rect>
+                    <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.6s"/><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bxc-ac"/></animateMotion></rect>
+                    <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.4s"/><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bxc-ab"/></animateMotion></rect>
+                    <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.4s"/><animateMotion dur="3.2s" begin="0.4s" repeatCount="indefinite" rotate="auto"><mpath href="#bxc-ac"/></animateMotion></rect>
+                    <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.0s"/><animateMotion dur="3.2s" begin="2.0s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bxc-bc"/></animateMotion></rect>
+                  </g>
+              
+                  <g transform="translate(176 238)">
+                    <rect class="bx-tile-back" x="-35.0" y="-35.0" width="70" height="70" rx="14.0" transform="translate(7 9) rotate(-9)"/>
+                    <g transform="rotate(-9)">
+                      <rect class="bx-tile-front" x="-35.0" y="-35.0" width="70" height="70" rx="14.0" fill="url(#bxc-tile)" filter="url(#bxc-shadow)"/>
+                      <image class="logo-light" href="assets/fluxmq-symbol.svg" x="-15.0" y="-15.0" width="30" height="30"/><image class="logo-dark" href="assets/fluxmq-symbol-dark.svg" x="-15.0" y="-15.0" width="30" height="30"/>
+                    </g>
+                  </g>
+              
+                  <g transform="translate(424 238)">
+                    <rect class="bx-tile-back" x="-35.0" y="-35.0" width="70" height="70" rx="14.0" transform="translate(7 9) rotate(-9)"/>
+                    <g transform="rotate(-9)">
+                      <rect class="bx-tile-front" x="-35.0" y="-35.0" width="70" height="70" rx="14.0" fill="url(#bxc-tile)" filter="url(#bxc-shadow)"/>
+                      <image class="logo-light" href="assets/fluxmq-symbol.svg" x="-15.0" y="-15.0" width="30" height="30"/><image class="logo-dark" href="assets/fluxmq-symbol-dark.svg" x="-15.0" y="-15.0" width="30" height="30"/>
+                    </g>
+                  </g>
+              
+                  <g transform="translate(300 112)">
+                    <rect class="bx-tile-back" x="-43.0" y="-43.0" width="86" height="86" rx="17.2" transform="translate(7 9) rotate(-9)"/>
+                    <g transform="rotate(-9)">
+                      <rect class="bx-tile-front" x="-43.0" y="-43.0" width="86" height="86" rx="17.2" fill="url(#bxc-tile)" filter="url(#bxc-shadow)"/>
+                      <image class="logo-light" href="assets/fluxmq-symbol.svg" x="-19.0" y="-19.0" width="38" height="38"/><image class="logo-dark" href="assets/fluxmq-symbol-dark.svg" x="-19.0" y="-19.0" width="38" height="38"/>
+                    </g>
+                  </g>
+                </svg>
+                <span class="bx-node mono" style="left:50.00%;top:52.35%">fluxmq-0</span>
+                <span class="bx-node mono" style="left:29.33%;top:87.06%">fluxmq-1</span>
+                <span class="bx-node mono" style="left:70.67%;top:87.06%">fluxmq-2</span>
+                <span class="bx-chip bx-chip-leader" style="left:59.67%;top:21.18%"><i></i>Leader</span>
+                <span class="bx-chip bx-corner" style="left:4%;top:7%">Embedded etcd</span>
+                <span class="bx-chip bx-corner bx-corner-r" style="right:4%;top:7%">gRPC mesh · mTLS</span>
               </div>
             </div>
             <div class="bento-body">
-              <span class="feature-tag">01 / CAPABILITIES &amp; SCALE</span>
               <h3>Millions of connections. Kubernetes-native.</h3>
               <p>
                 Horizontal multi-node clustering with embedded etcd, BadgerDB
                 persistence, Prometheus/OTel metrics, and live SIGHUP reload.
               </p>
-              <span class="card-link">Explore capabilities →</span>
+              <a class="card-link" href="capabilities/">Explore capabilities →</a>
             </div>
-          </a>
+          </div>
 
-          <a class="bento-card" href="security/">
-            <div class="bento-art bento-art-sec" aria-hidden="true">
-              <div class="bento-art-bar mono">
-                <span>ZERO-TRUST PIPELINE</span>
-                <span class="bento-chip bento-chip-ok">ALL PROTOCOLS</span>
-              </div>
-              <div class="sec-stack">
-                <div class="sec-row">
-                  <span class="sec-step mono">TLS · mTLS · DTLS · mDTLS</span>
-                  <span class="sec-ok mono">✓ ENCRYPTED</span>
-                </div>
-                <div class="sec-row">
-                  <span class="sec-step mono"
-                    >auth.external · Bound 2FA CN · SPIFFE</span
-                  >
-                  <span class="sec-ok mono">✓ VERIFIED</span>
-                </div>
-                <div class="sec-row">
-                  <span class="sec-step mono"
-                    >Blocking hooks · ACLs · Rate limits</span
-                  >
-                  <span class="sec-ok mono">✓ ENFORCED</span>
-                </div>
+          <div class="bento-card">
+            <div class="bento-art bento-art-security" aria-hidden="true">
+              <div class="bx-stage">
+                <svg class="bx-svg motion-svg" viewBox="0 0 600 340" aria-hidden="true">
+              
+                  <defs>
+                    <pattern id="bxs-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path class="bx-grid" d="M24 0H0V24" fill="none"/>
+                    </pattern>
+                    <radialGradient id="bxs-fade" cx="50%" cy="52%" r="60%">
+                      <stop offset="0" stop-color="#fff"/>
+                      <stop offset=".55" stop-color="#fff" stop-opacity=".6"/>
+                      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </radialGradient>
+                    <mask id="bxs-mask"><rect width="600" height="340" fill="url(#bxs-fade)"/></mask>
+                    <radialGradient id="bxs-glow">
+                      <stop offset="0" class="bx-glow-a"/>
+                      <stop offset="1" class="bx-glow-b"/>
+                    </radialGradient>
+                    <linearGradient id="bxs-tile" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset=".2" class="bx-tile-a"/>
+                      <stop offset="1" class="bx-tile-b"/>
+                    </linearGradient>
+                    <filter id="bxs-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feDropShadow dx="0" dy="12" stdDeviation="12" class="bx-shadow"/>
+                    </filter>
+                  </defs>
+                  <rect width="600" height="340" fill="url(#bxs-grid)" mask="url(#bxs-mask)"/>
+                  <circle cx="300" cy="196" r="130" fill="url(#bxs-glow)"/>
+                  <circle class="bx-ring" cx="300" cy="196" r="156" stroke-dasharray="3 7"/>
+                  <circle class="bx-ring" cx="300" cy="196" r="108"/>
+                  <circle class="bx-ring" cx="300" cy="196" r="62"/>
+                  <circle class="bx-ring-on" cx="300" cy="196" r="156" opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.182;0.192;0.282;1"/></circle>
+                  <circle class="bx-ring-on" cx="300" cy="196" r="108" opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.246;0.256;0.346;1"/></circle>
+                  <circle class="bx-ring-on" cx="300" cy="196" r="62" opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.307;0.317;0.407;1"/></circle>
+                  <circle class="bx-ring-deny" cx="300" cy="196" r="108" opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.704;0.714;0.834;1"/></circle>
+                  <rect class="bx-packet" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" calcMode="linear" path="M0,196 H300" keyPoints="0;1;1" keyTimes="0;0.400;1"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.04;0.380;0.400;1"/></rect>
+                  <rect class="bx-packet bx-packet-deny" x="-6.5" y="-2.5" width="13" height="5" rx="2.5" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" calcMode="linear" path="M600,196 H408" keyPoints="0;0;1;1" keyTimes="0;0.514;0.714;1"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.514;0.544;0.714;0.794;1"/></rect>
+                  <circle class="bx-ring-on" cx="300" cy="196" r="44" opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;.9;0;0" keyTimes="0;0.395;0.400;0.540;1"/><animate attributeName="r" dur="7.0s" repeatCount="indefinite" values="44;44;44;64;64" keyTimes="0;0.395;0.400;0.540;1"/></circle>
+                  <text class="bx-deny" x="422" y="184" opacity="0">✕ denied<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.714;0.724;0.854;0.894;1"/></text>
+              
+                  <g transform="translate(300 196)">
+                    <rect class="bx-tile-back" x="-38.0" y="-38.0" width="76" height="76" rx="15.2" transform="translate(7 9) rotate(-9)"/>
+                    <g transform="rotate(-9)">
+                      <rect class="bx-tile-front" x="-38.0" y="-38.0" width="76" height="76" rx="15.2" fill="url(#bxs-tile)" filter="url(#bxs-shadow)"/>
+                      <g class="bx-lock"><path d="M-10,-4 V-10 A10,10 0 0 1 10,-10 V-4" fill="none"/><rect x="-15" y="-4" width="30" height="22" rx="5"/><circle cx="0" cy="7" r="2.6" class="bx-lock-hole"/></g>
+                    </g>
+                  </g>
+                </svg>
+                <span class="bx-chip bx-ring-label" style="left:50%;top:11.76%">TLS · mTLS · DTLS</span>
+                <span class="bx-chip bx-ring-label" style="left:50%;top:25.88%">Auth · SPIFFE</span>
+                <span class="bx-chip bx-ring-label" style="left:50%;top:39.41%">ACLs · Rate limits</span>
               </div>
             </div>
             <div class="bento-body">
-              <span class="feature-tag">02 / SECURITY &amp; ZERO-TRUST</span>
               <h3>Encrypted on the wire. Verified at every hop.</h3>
               <p>
                 Native TLS, mTLS, and DTLS across MQTT, AMQP, CoAP, WebSocket,
                 HTTP, and gRPC peers — backed by pluggable auth and ACLs.
               </p>
-              <span class="card-link">Explore security →</span>
+              <a class="card-link" href="security/">Explore security →</a>
             </div>
-          </a>
+          </div>
         </div>
       </section>
 
