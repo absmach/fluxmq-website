@@ -653,14 +653,17 @@ if (term) {
     ["22.7", "21.9", "MjEuOQ==", "1043"],
     ["22.6", "22.0", "MjIuMA==", "1044"],
   ];
-  const script = ([mqttVal, httpVal, httpB64, order]) => [
+  const script = ([mqttVal, httpVal, httpB64, base], n = 0) => {
+    const order = Number(base) + n * rounds.length;
+    return [
     { cmd: `mosquitto_pub -p 1883 -t sensors/zone-1/temp -m ${mqttVal}`,
       out: ["sub", `sensors/zone-1/temp <b>${mqttVal}</b><em>mqtt</em>`] },
     { cmd: `curl -sX POST localhost:8080/publish -d '{"topic":"sensors/zone-2/temp","payload":"${httpB64}"}'`,
       out: ["sub", `sensors/zone-2/temp <b>${httpVal}</b><em>http</em>`] },
     { cmd: `mosquitto_pub -p 1883 -q 1 -t '$queue/orders' -m order-${order}`,
       out: ["amqp", `← order-${order} <b>ack</b><em>mqtt → amqp</em>`] },
-  ];
+    ];
+  };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let visible = true;
   const halted = () => !visible || document.hidden || host.classList.contains("motion-paused");
@@ -686,7 +689,7 @@ if (term) {
       staticState(); // open on a finished round, so the panes are never empty
       await wait(1600);
       for (let n = 1; ; n++) {
-        for (const { cmd, out } of script(rounds[n % rounds.length])) {
+        for (const { cmd, out } of script(rounds[n % rounds.length], Math.floor(n / rounds.length))) {
           const el = line("pub", `<span class="t-prompt">$</span> <span class="t-typed"></span><i class="t-caret"></i>`);
           const typed = el.querySelector(".t-typed");
           const speed = cmd.length > 60 ? 14 : 24;
