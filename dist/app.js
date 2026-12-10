@@ -649,17 +649,19 @@ if (term) {
     line("amqp", `<span class="t-dim">consuming $queue/orders/# · group workers</span>`);
   };
   const rounds = [
-    ["22.5", "21.8", "MjEuOA==", "1042"],
-    ["22.7", "21.9", "MjEuOQ==", "1043"],
-    ["22.6", "22.0", "MjIuMA==", "1044"],
+    ["22.5", "21.8", "MjEuOA==", "19.4", "1042"],
+    ["22.7", "21.9", "MjEuOQ==", "19.6", "1043"],
+    ["22.6", "22.0", "MjIuMA==", "19.5", "1044"],
   ];
-  const script = ([mqttVal, httpVal, httpB64, base], n = 0) => {
+  const script = ([mqttVal, httpVal, httpB64, coapVal, base], n = 0) => {
     const order = Number(base) + n * rounds.length;
     return [
     { cmd: `mosquitto_pub -p 1883 -t sensors/zone-1/temp -m ${mqttVal}`,
       out: ["sub", `sensors/zone-1/temp <b>${mqttVal}</b><em>mqtt</em>`] },
     { cmd: `curl -sX POST localhost:8080/publish -d '{"topic":"sensors/zone-2/temp","payload":"${httpB64}"}'`,
       out: ["sub", `sensors/zone-2/temp <b>${httpVal}</b><em>http</em>`] },
+    { cmd: `coap-cli post sensors/zone-3/temp -d ${coapVal} -p 5683`,
+      out: ["sub", `sensors/zone-3/temp <b>${coapVal}</b><em>coap</em>`] },
     { cmd: `mosquitto_pub -p 1883 -q 1 -t '$queue/orders' -m order-${order}`,
       out: ["amqp", `← order-${order} <b>ack</b><em>mqtt → amqp</em>`] },
     ];
